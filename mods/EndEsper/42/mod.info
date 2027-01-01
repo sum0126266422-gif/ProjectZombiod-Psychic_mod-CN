@@ -1,0 +1,9 @@
+name=超能力者
+id=EndEsper
+poster=poster.png
+icon=icon.png
+author=End
+category=gameplay
+description=363 種超能力、754 個主動技能，等級從 F、E、D、C、B、A、S 到非凡、傳說、神、系統。新角色頁面可以選 F～C 級的能力；野外有極低的機率找到 F 級覺醒卷軸、F 級強化藥劑和清洗卷軸，更高級的只能從修改器獲得。技能會打碎牆壁、家具、樹木和車輛，打碎的東西會按真實物理掉落、倒塌。按住 Z、T、G、Y 蓄力，鬆開放出，短按還是原版功能；按分號鍵 ;（L 右邊）看說明和設置。三個模組綁在一起，勾一個就全部勾上。聯機時只有服主能直接選能力，藥劑和卷軸誰都能用；技能打得傷其他玩家，時間停止時其他玩家也動不了。
+require=\EndTrainerBar
+modversion=3.3
