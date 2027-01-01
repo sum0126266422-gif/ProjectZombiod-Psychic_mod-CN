@@ -2,7 +2,9 @@
 
 Project Zomboid（僵尸毁灭工程）Build 42 的三个模组，绑在一起用。游戏版本 42.22.2。
 
-当前版本：超能力者 3.3，修改器 1.3，快捷栏 1.3。一起联机的人版本要一样。
+当前版本：超能力者 3.4，修改器 1.4，快捷栏 1.4。一起联机的人版本要一样。
+
+English version: [ProjectZombiod-Psychic_mod-EN](https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-EN)
 
 ![技能画面](docs/effects.jpg)
 
@@ -56,6 +58,12 @@ curl -fsSL https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Ps
 - 新建角色时，职业列表里「無業」下面可以选 F 到 C 级的超能力者
 - 野外有极低的几率找到 F 级觉醒卷轴和强化药剂
 
+## 语言
+
+- 游戏是中文，模组就显示中文；游戏是别的语言，模组显示英文
+- 想换：按 `;`，在「设置」里点「语言」；或者在修改器的「设置 > 界面设置」里选。重新开游戏后生效
+- [英文版仓库](https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-EN) 的脚本和这里一样，装中文版和装英文版的人可以一起联机
+
 ## 联机
 
 - 每个玩家都要装，而且文件必须完全一样。用上面的方法装的就是一样的。自己改过文件，会被服务器踢出去
@@ -73,4 +81,4 @@ curl -fsSL https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Ps
 
 ---
 
-**English:** three bundled mods for Project Zomboid Build 42 (42.22.2): superpowers, an End-key trainer and a quickbar. The in-game text is Traditional Chinese. AI agents: follow [AI-INSTALL.md](AI-INSTALL.md).
+**English:** three bundled mods for Project Zomboid Build 42 (42.22.2): superpowers, an End-key trainer and a quickbar. This is the Chinese package, the English one is [here](https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-EN). AI agents: follow [AI-INSTALL.md](AI-INSTALL.md).

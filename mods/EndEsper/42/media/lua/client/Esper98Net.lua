@@ -72,7 +72,7 @@ function R.cast(a)
         K[s.kind].cast(c)
     end)
     FX.R, FX.G = nil, nil
-    if not ok then print("[\232\182\133\232\131\189\229\138\155] \229\136\165\228\186\186\231\154\132\230\138\128\232\131\189 " .. tostring(s.name) .. " \229\135\186\233\140\175: " .. tostring(e)) end
+    if not ok then print(_L("[\232\182\133\232\131\189\229\138\155] \229\136\165\228\186\186\231\154\132\230\138\128\232\131\189 ", 3985) .. tostring(s.name) .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(e)) end
 end
 function R.hurt(a)
     for _, q in pairs(a.l or {}) do
@@ -123,18 +123,18 @@ function R.car(a)
 end
 function R.wounded(a)
     local l = {}
-    for _, s in pairs(a.names or {}) do l[#l + 1] = tostring(s):gsub("@(.-)@", function(k) return BodyPartType.getDisplayName(BodyPartType.FromString(k)) end) end
+    for _, s in pairs(a.names or {}) do l[#l + 1] = EndLang.plain(s):gsub("@(.-)@", function(k) return BodyPartType.getDisplayName(BodyPartType.FromString(k)) end) end
     if ES.onWounded then ES.onWounded(l, a.sev) end
 end
 function R.healed(a) local p = ES.me(); FX.text(p:getX(), p:getY(), p:getZ(), "+" .. floor(a.n or 0), { 0.4, 1, 0.5 }, true) end
-function R.repaired(a) PH.mpBroken = 0; if (a.n or 0) > 0 then FX.sound("timego"); ES.say(ES.me(), "\228\191\174\229\190\169\228\186\134 " .. a.n .. " \228\187\182\230\157\177\232\165\191", true) else ES.say(ES.me(), "\233\153\132\232\191\145\230\178\146\230\156\137\232\166\129\228\191\174\231\154\132\230\157\177\232\165\191", false) end end
-function R.fixed(a) ES.say(ES.me(), a.n > 0 and "\228\191\174\229\165\189\228\186\134 " .. a.n .. " \228\187\182\232\163\157\229\130\153" or "\232\186\171\228\184\138\231\154\132\232\163\157\229\130\153\233\131\189\230\152\175\229\165\189\231\154\132", a.n > 0) end
+function R.repaired(a) PH.mpBroken = 0; if (a.n or 0) > 0 then FX.sound("timego"); ES.say(ES.me(), _L("\228\191\174\229\190\169\228\186\134 ", 3986) .. a.n .. _L(" \228\187\182\230\157\177\232\165\191", 3987), true) else ES.say(ES.me(), _L("\233\153\132\232\191\145\230\178\146\230\156\137\232\166\129\228\191\174\231\154\132\230\157\177\232\165\191", 3988), false) end end
+function R.fixed(a) ES.say(ES.me(), a.n > 0 and _L("\228\191\174\229\165\189\228\186\134 ", 215) .. a.n .. _L(" \228\187\182\232\163\157\229\130\153", 3989) or _L("\232\186\171\228\184\138\231\154\132\232\163\157\229\130\153\233\131\189\230\152\175\229\165\189\231\154\132", 3990), a.n > 0) end
 function R.hello(a) ES.srvOk = true end
 if ES.netHook then Events.OnServerCommand.Remove(ES.netHook) end
 ES.netHook = function(m, cmd, a)
     if m ~= "Esper" then return end
     local fn = R[cmd]
-    if fn then local ok, e = pcall(fn, a or {}); if not ok then print("[\232\182\133\232\131\189\229\138\155] \232\129\175\230\169\159 " .. tostring(cmd) .. " \229\135\186\233\140\175: " .. tostring(e)) end end
+    if fn then local ok, e = pcall(fn, a or {}); if not ok then print(_L("[\232\182\133\232\131\189\229\138\155] \232\129\175\230\169\159 ", 3991) .. tostring(cmd) .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(e)) end end
 end
 Events.OnServerCommand.Add(ES.netHook)
 ES.netIn = R

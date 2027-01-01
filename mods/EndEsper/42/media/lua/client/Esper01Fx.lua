@@ -40,9 +40,10 @@ for name, s in pairs(SHEETS) do
     end
     T[name] = t
 end
+local WORDS = { titles = true, windows = true }                       -- \228\184\138\233\157\162\229\175\171\232\145\151\229\173\151\231\154\132\232\178\188\229\156\150\239\188\140\232\139\177\230\150\135\229\143\166\230\156\137\228\184\128\229\188\181
 local function tex(t)
     local x = t.tex
-    if x == nil then x = getTexture("media/textures/esper/" .. t.name .. ".png") or false; t.tex = x end
+    if x == nil then x = getTexture("media/textures/esper/" .. t.name .. (EndLang.en and WORDS[t.name] and "_en" or "") .. ".png") or false; t.tex = x end
     -- \233\161\175\229\141\161\229\143\170\232\170\141 2 \231\154\132\230\149\180\230\149\184\230\172\161\230\150\185\229\176\186\229\175\184\239\188\140\229\136\165\231\154\132\229\176\186\229\175\184\233\129\138\230\136\178\230\156\131\232\163\156\231\169\186\231\153\189\233\130\138\227\128\130\232\174\128\229\165\189\228\187\165\229\190\140\230\140\137\229\175\166\233\154\155\230\175\148\228\190\139\230\138\138\230\175\143\228\184\128\230\160\188\231\154\132\229\157\144\230\168\153\231\184\174\228\184\128\230\172\161
     if x and not t.fit and x:isReady() then
         t.fit = true
@@ -437,7 +438,7 @@ local function guard(what, fn)
     return function(...)
         local ok, err = pcall(fn, ...)
         if not ok then
-            print("[\232\182\133\232\131\189\229\138\155] " .. what .. " \229\135\186\233\140\175: " .. tostring(err))
+            print(_L("[\232\182\133\232\131\189\229\138\155] ", 2645) .. what .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(err))
             for i = #acts, 1, -1 do acts[i] = nil end          -- \231\149\171\229\163\158\228\186\134\229\176\177\229\133\168\233\131\168\230\148\182\230\142\137\239\188\140\229\136\165\230\175\143\229\185\128\229\160\177
         end
     end
@@ -446,7 +447,7 @@ end
 function ES.guard(what, fn)
     return function(...)
         local ok, err = pcall(fn, ...)
-        if not ok then print("[\232\182\133\232\131\189\229\138\155] " .. what .. " \229\135\186\233\140\175: " .. tostring(err)) end
+        if not ok then print(_L("[\232\182\133\232\131\189\229\138\155] ", 2645) .. what .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(err)) end
     end
 end
 -- \229\133\137\229\156\136\239\188\154\230\137\128\230\156\137\231\153\188\229\133\137\231\154\132\232\178\188\229\156\150\229\138\160\232\181\183\228\190\134\229\164\170\228\186\174\230\153\130\232\135\170\229\139\149\230\148\182\229\176\143\239\188\140\230\154\151\228\184\139\228\190\134\229\134\141\230\133\162\230\133\162\230\148\190\233\150\139\239\188\140\232\183\159\230\148\157\229\189\177\230\169\159\228\184\128\230\168\163\227\128\130\233\128\153\230\168\163\229\134\141\229\164\154\231\137\185\230\149\136\231\150\138\229\156\168\228\184\128\232\181\183\228\185\159\231\156\139\229\190\151\230\184\133\233\161\143\232\137\178\229\146\140\229\177\164\230\172\161\239\188\140\228\184\141\230\156\131\231\179\138\230\136\144\228\184\128\231\137\135\231\153\189
@@ -513,9 +514,9 @@ local function drawBodies(p)
         end
     end)
     p:setX(x); p:setY(y); p:setZ(z)
-    if not ok then print("[\232\182\133\232\131\189\229\138\155] \229\136\134\232\186\171 \229\135\186\233\140\175: " .. tostring(err)) end
+    if not ok then print(_L("[\232\182\133\232\131\189\229\138\155] \229\136\134\232\186\171 \229\135\186\233\140\175: ", 2646) .. tostring(err)) end
 end
-local groundPass = guard("\229\156\176\233\157\162\231\137\185\230\149\136", function(pi)
+local groundPass = guard(_L("\229\156\176\233\157\162\231\137\185\230\149\136", 2647), function(pi)
     if pi ~= 0 then return end
     local me = off
     showMe()
@@ -533,7 +534,7 @@ local groundPass = guard("\229\156\176\233\157\162\231\137\185\230\149\136", fun
     if sq then me:render(PX, PY, PZ + lift, sq:getLightInfo(0), true, false, nil) end
     drawBodies(p)
 end)
-local worldPass = guard("\231\137\185\230\149\136", function()
+local worldPass = guard(_L("\231\137\185\230\149\136", 2648), function()
     showMe()
     local p = getSpecificPlayer(0)
     if not p then return end
@@ -623,7 +624,7 @@ local function drawOver(dt)
     end
     for i = j + 1, n do logs[i] = nil end
 end
-local textPass = guard("\229\130\183\229\174\179\230\149\184\229\173\151", function()
+local textPass = guard(_L("\229\130\183\229\174\179\230\149\184\229\173\151", 2649), function()
     local n = #texts
     if #overs > 0 or #logs > 0 then drawOver(FX.dt) end
     if n == 0 then return end
@@ -645,7 +646,7 @@ local textPass = guard("\229\130\183\229\174\179\230\149\184\229\173\151", funct
     end
     for i = j + 1, n do texts[i] = nil end
 end)
-local shakeStep = guard("\233\156\135\229\177\143", function()
+local shakeStep = guard(_L("\233\156\135\229\177\143", 2650), function()
     if shake.p <= 0 then return end
     shake.t = shake.t + 0.016
     local k = 1 - shake.t / shake.life
@@ -677,7 +678,7 @@ function FX.count() return #acts, #parts + #addp, #lights end
 -- \233\135\141\232\164\135\232\188\137\229\133\165\230\153\130\229\133\136\230\145\152\230\142\137\232\136\138\231\154\132
 if ES.fxHooks then for ev, fn in pairs(ES.fxHooks) do Events[ev].Remove(fn) end end
 ES.fxHooks = { RenderOpaqueObjectsInWorld = groundPass, OnPostRender = worldPass, OnPreUIDraw = textPass, OnTick = shakeStep,
-    OnTickEvenPaused = guard("\232\163\156\231\149\171", function() showMe(); if isGamePaused() then FX.hideMe() end end) }
+    OnTickEvenPaused = guard(_L("\232\163\156\231\149\171", 2651), function() showMe(); if isGamePaused() then FX.hideMe() end end) }
 for ev, fn in pairs(ES.fxHooks) do Events[ev].Add(fn) end
 
 -- =====================================================================

@@ -5,5 +5,5 @@
 local ES = Esper
 if not ES or not ES.fx then return end
 if ES.lastHook then Events.OnTick.Remove(ES.lastHook) end
-ES.lastHook = ES.guard("\232\163\156\231\149\171", function() if not isGamePaused() then ES.fx.hideMe() end end)
+ES.lastHook = ES.guard(_L("\232\163\156\231\149\171", 2651), function() if not isGamePaused() then ES.fx.hideMe() end end)
 Events.OnTick.Add(ES.lastHook)

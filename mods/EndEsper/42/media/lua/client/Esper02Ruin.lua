@@ -202,7 +202,7 @@ local function take(o)
     if ok and (isN or isW) and o:getSquare() and sq:getObjects():contains(o) then vanilla(o, nil) end
     if o:getSquare() and sq:getObjects():contains(o) then del(sq, o) end
 end
-local takeSafe = ES.guard("\230\139\134\231\137\134", take)
+local takeSafe = ES.guard(_L("\230\139\134\231\137\134", 2686), take)
 
 -- =====================================================================
 -- \230\137\147\231\162\142\231\154\132\230\157\177\232\165\191\233\131\189\232\168\152\232\145\151\239\188\140\233\154\168\230\153\130\232\131\189\230\148\190\229\155\158\229\142\187\239\188\136\229\143\170\232\168\152\233\128\153\230\172\161\233\128\178\233\129\138\230\136\178\228\187\165\229\190\140\231\154\132\239\188\140\230\157\177\232\165\191\230\156\172\232\186\171\233\130\132\231\149\153\229\156\168\229\133\167\229\173\152\232\163\161\239\188\140\230\148\190\229\155\158\229\142\187\229\146\140\229\142\159\228\190\134\228\184\128\230\168\161\228\184\128\230\168\163\239\188\137
@@ -262,7 +262,7 @@ local function put(q)
     sq:RecalcProperties(); sq:RecalcAllWithNeighbours(true)
 end
 --@@put end
-local putSafe = ES.guard("\228\191\174\231\137\134", put)
+local putSafe = ES.guard(_L("\228\191\174\231\137\134", 2687), put)
 -- \230\136\145\232\178\188\228\184\138\229\142\187\231\154\132\232\163\130\231\180\139\230\139\191\230\142\137
 local function unmark(o, n)
     local l = o:getAttachedAnimSprite()
@@ -441,7 +441,7 @@ local function rain(sq)
     local b = sq:getDeadBodys()
     if low then for i = b:size() - 1, 0, -1 do local d = b:get(i); sq:removeCorpse(d, false); d:setX(low:getX() + 0.5); d:setY(low:getY() + 0.5); d:setZ(low:getZ()); low:addCorpse(d, false) end end
 end
-local rainSafe = ES.guard("\230\168\147\228\184\138\231\154\132\230\157\177\232\165\191", rain)
+local rainSafe = ES.guard(_L("\230\168\147\228\184\138\231\154\132\230\157\177\232\165\191", 2688), rain)
 local function dropSquare(ix, iy, z, cx, cy, ppl)
     local sq = grid(ix, iy, z)
     if not sq or near(ppl, ix + 0.5, iy + 0.5, z, 2.1) then return false end
@@ -493,7 +493,7 @@ local function dropSquare(ix, iy, z, cx, cy, ppl)
     if g then puff(ix + 0.5, iy + 0.5, g:getZ(), "wall", 1); ES.after(0.6, function() puff(ix + 0.5, iy + 0.5, g:getZ(), "stone", 2) end) end
     return true
 end
-local dropSafe = ES.guard("\229\161\140\230\168\147", dropSquare)
+local dropSafe = ES.guard(_L("\229\161\140\230\168\147", 2689), dropSquare)
 local function holds(sq) local p = sq:getProperties(); return p:has(F.cutN) or p:has(F.WallN) or p:has(F.WallNW) or p:has(F.DoorWallN) or p:has(F.WindowN), p:has(F.cutW) or p:has(F.WallW) or p:has(F.WallNW) or p:has(F.DoorWallW) or p:has(F.WindowW) end
 local SPAN = 5
 local settling = {}
@@ -543,7 +543,7 @@ local function settle(x, y, z, r, depth)
         if any > 0 then ES.after(0.3, function() settle(x, y, z + 1, r + 1, depth + 1) end) end
     end)
 end
-local settleSafe = ES.guard("\229\161\140\230\168\147", settle)
+local settleSafe = ES.guard(_L("\229\161\140\230\168\147", 2689), settle)
 local function later(x, y, z, r)
     -- \233\128\163\232\145\151\231\130\184\231\154\132\229\144\136\229\156\168\228\184\128\232\181\183\231\174\151\228\184\128\230\172\161
     for _, s in ipairs(settling) do if s.z == z and (s.x - x) ^ 2 + (s.y - y) ^ 2 < 16 then s.r = max(s.r, r + 2); return end end
@@ -690,7 +690,7 @@ local function look(j, v, ix, iy, z, up, rr)
         end
     end
 end
-local lookSafe, dismantleSafe = ES.guard("\231\160\180\229\163\158", look), ES.guard("\231\160\180\229\163\158", dismantle)
+local lookSafe, dismantleSafe = ES.guard(_L("\231\160\180\229\163\158", 2690), look), ES.guard(_L("\231\160\180\229\163\158", 2690), dismantle)
 -- \230\175\143\229\185\128\230\156\128\229\164\154\232\138\177\233\128\153\233\186\188\229\164\154\230\175\171\231\167\146\230\139\134\230\157\177\232\165\191\239\188\140\230\139\134\228\184\141\229\174\140\231\154\132\228\184\139\228\184\128\229\185\128\230\142\165\232\145\151\230\139\134\239\188\140\228\184\141\230\156\131\229\141\161\228\189\143
 local BUDGET = 9
 local frameAt, spent = -1, 0
@@ -743,7 +743,7 @@ local function bodies(x, y, z, r, k)
         end
     end end
 end
-local bodiesSafe = ES.guard("\229\177\141\233\171\148", bodies)
+local bodiesSafe = ES.guard(_L("\229\177\141\233\171\148", 1501), bodies)
 PH.left = left
 function PH.spend(ms) spent = spent + max(0.4, ms) end
 function PH.breakAt(x, y, z, r, lv, power, k)
@@ -958,4 +958,4 @@ function PH.carHurt(v, dmg, lv, x, y)
         FX.sound("impact", vx, vy, vz); puff(vx, vy, vz, "metal", 4)
     end
 end
-PH.carHurt = ES.guard("\230\177\189\232\187\138", PH.carHurt)
+PH.carHurt = ES.guard(_L("\230\177\189\232\187\138", 2691), PH.carHurt)

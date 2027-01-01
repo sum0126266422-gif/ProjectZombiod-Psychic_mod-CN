@@ -6,10 +6,12 @@
 -- =====================================================================
 if not isServer() then return end
 local M = "Esper"
+local print0 = print
+local function print(s) print0(EndLang.plain(s)) end                  -- \230\156\141\229\139\153\229\153\168\228\184\138\231\154\132\230\150\135\229\173\151\229\184\182\232\145\151\231\183\168\232\153\159\239\188\136\230\175\143\229\128\139\231\142\169\229\174\182\231\156\139\229\136\176\232\135\170\229\183\177\231\154\132\232\170\158\232\168\128\239\188\137\239\188\140\229\175\171\233\128\178\230\151\165\232\170\140\230\153\130\230\143\155\230\136\144\230\153\174\233\128\154\230\150\135\229\173\151
 local floor, sqrt, abs, max, min, random = math.floor, math.sqrt, math.abs, math.max, math.min, ZombRandFloat
 local F = IsoFlagType
 local clock, who = 0, nil
-local function guard(what, fn) return function(...) local ok, r = pcall(fn, ...); if ok then return r end print("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168 " .. what .. " \229\135\186\233\140\175: " .. tostring(r)) end end
+local function guard(what, fn) return function(...) local ok, r = pcall(fn, ...); if ok then return r end print(_L("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168 ", 3992) .. what .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(r)) end end
 local ES = { me = function() return who end, clock = function() return clock end, guard = guard }
 local PH = {}
 local function rnd(a, b) return random(a, b) end
@@ -98,7 +100,7 @@ local function take(o)
     if ok and (isN or isW) and o:getSquare() and sq:getObjects():contains(o) then vanilla(o, nil) end
     if o:getSquare() and sq:getObjects():contains(o) then del(sq, o) end
 end
-local takeSafe = ES.guard("\230\139\134\231\137\134", take)
+local takeSafe = ES.guard(_L("\230\139\134\231\137\134", 2686), take)
 
 -- =====================================================================
 -- \230\137\147\231\162\142\231\154\132\230\157\177\232\165\191\233\131\189\232\168\152\232\145\151\239\188\140\233\154\168\230\153\130\232\131\189\230\148\190\229\155\158\229\142\187\239\188\136\229\143\170\232\168\152\233\128\153\230\172\161\233\128\178\233\129\138\230\136\178\228\187\165\229\190\140\231\154\132\239\188\140\230\157\177\232\165\191\230\156\172\232\186\171\233\130\132\231\149\153\229\156\168\229\133\167\229\173\152\232\163\161\239\188\140\230\148\190\229\155\158\229\142\187\229\146\140\229\142\159\228\190\134\228\184\128\230\168\161\228\184\128\230\168\163\239\188\137
@@ -146,7 +148,7 @@ local function put(q)
     end
     sq:RecalcProperties(); sq:RecalcAllWithNeighbours(true)
 end
-local putSafe = guard("\228\191\174\231\137\134", put)
+local putSafe = guard(_L("\228\191\174\231\137\134", 2687), put)
 -- \229\138\160\229\185\190\233\187\158\231\184\189\232\161\128\233\135\143\227\128\130\233\129\138\230\136\178\232\135\170\229\184\182\231\154\132\229\138\160\232\161\128\230\156\131\230\140\137\233\131\168\228\189\141\230\137\147\230\138\152\239\188\140\233\128\153\232\163\161\230\140\137\230\175\143\229\128\139\233\131\168\228\189\141\228\189\148\231\154\132\230\175\148\233\135\141\229\136\134\239\188\140\229\138\160\229\164\154\229\176\145\229\176\177\230\152\175\229\164\154\229\176\145
 local WEIGHT = nil
 local function addHealth(bd, n)
@@ -181,7 +183,7 @@ local WHERE = {
     burn = { "Hand_L", "Hand_R", "ForeArm_L", "ForeArm_R", "UpperArm_L", "UpperArm_R", "Torso_Upper" },
     cut = ARMLEG, scratch = ARMLEG,
 }
-local WORD = { deep = "\230\183\177\229\186\166\229\130\183\229\143\163", bone = "\233\170\168\230\138\152", burn = "\231\135\146\229\130\183", cut = "\230\146\149\232\163\130", scratch = "\229\138\131\229\130\183" }
+local WORD = { deep = _L("\230\183\177\229\186\166\229\130\183\229\143\163", 5917), bone = _L("\233\170\168\230\138\152", 5918), burn = _L("\231\135\146\229\130\183", 5919), cut = _L("\230\146\149\232\163\130", 5920), scratch = _L("\229\138\131\229\130\183", 5921) }
 -- \232\151\165\229\138\145\229\190\158\232\163\161\233\157\162\229\163\158\239\188\154\232\161\128\231\174\161\231\136\134\233\150\139\227\128\129\233\170\168\233\160\173\233\140\175\228\189\141\227\128\129\229\133\167\229\135\186\232\161\128\227\128\129\229\152\148\229\144\144\227\128\130\229\141\183\232\187\184\229\190\158\229\164\150\233\157\162\231\135\146\239\188\154\230\137\139\229\146\140\230\137\139\232\135\130\231\135\146\229\130\183\227\128\129\233\170\168\230\138\152\227\128\129\229\130\183\229\143\163
 local BIG = { drink = { "deep", "bone", "inner" }, scroll = { "burn", "bone", "deep" } }
 local SMALL = { drink = { "cut", "sick" }, scroll = { "scratch", "cut" } }
@@ -208,10 +210,10 @@ local function hurt(p, kind, sev, used)
         local b = p:getBodyDamage():getBodyPart(BodyPartType.Torso_Lower)
         b:setAdditionalPain(max(b:getAdditionalPain(), 45))
         st:set(CharacterStat.ENDURANCE, st:get(CharacterStat.ENDURANCE) * 0.45)
-        return "\229\133\167\229\135\186\232\161\128"
+        return _L("\229\133\167\229\135\186\232\161\128", 3640)
     elseif kind == "sick" then
         st:set(CharacterStat.FOOD_SICKNESS, max(st:get(CharacterStat.FOOD_SICKNESS), 16 + sev * 9))
-        return "\229\153\129\229\191\131\229\152\148\229\144\144"
+        return _L("\229\153\129\229\191\131\229\152\148\229\144\144", 3641)
     end
     local b = pickPart(p, kind, used)
     if not b then return end
@@ -339,7 +341,7 @@ local function dropSquare(q)
     local b = sq:getDeadBodys()
     for i = b:size() - 1, 0, -1 do local d = b:get(i); sq:removeCorpse(d, false); d:setX(low:getX() + 0.5); d:setY(low:getY() + 0.5); d:setZ(low:getZ()); low:addCorpse(d, false) end
 end
-local breakSafe, dropSafe = guard("\230\139\134\230\157\177\232\165\191", breakOne), guard("\229\161\140\230\168\147", dropSquare)
+local breakSafe, dropSafe = guard(_L("\230\139\134\230\157\177\232\165\191", 3993), breakOne), guard(_L("\229\161\140\230\168\147", 2689), dropSquare)
 -- { \228\184\173\229\191\131 x, y, \231\162\142\229\161\138\229\164\154\229\191\171, \230\128\142\233\186\188\229\163\158, { { x, y, z, \232\178\188\229\156\150\229\144\141, 1 \230\153\174\233\128\154 / 2 \231\137\134\233\150\128\231\170\151 }, ... } }
 function H.ruin(p, a)
     if not may(p) or type(a.l) ~= "table" then return end
@@ -455,7 +457,7 @@ function H.wound(p, a)
     local s = max(1, min(3, floor(tonumber(a.sev) or 1)))
     who = p
     local ok, names = pcall(WD.hurt, p, s, a.how == "scroll" and "scroll" or "drink")
-    if not ok then print("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168 \229\143\151\229\130\183 \229\135\186\233\140\175: " .. tostring(names)); names = {} end
+    if not ok then print(_L("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168 \229\143\151\229\130\183 \229\135\186\233\140\175: ", 3994) .. tostring(names)); names = {} end
     syncBody(p)
     reply(p, "wounded", { names = names, sev = s })
 end
@@ -514,7 +516,7 @@ local function bodyTick(p, s, dt)
     local want = floor((s.carry or 0) / max(0.2, p:getWeightMod() * p:getMaxWeightDelta()) + 0.5)
     if want ~= o.carry then p:setMaxWeightBase(p:getMaxWeightBase() - o.carry + want); o.carry = want end
 end
-local bodySafe = guard("\232\186\171\233\171\148", bodyTick)
+local bodySafe = guard(_L("\232\186\171\233\171\148", 3995), bodyTick)
 
 -- =====================================================================
 -- \230\138\128\232\131\189\230\137\147\229\136\176\229\133\182\228\187\150\231\142\169\229\174\182\239\188\154\232\161\128\229\156\168\233\128\153\232\163\161\230\137\163\239\188\155\229\128\146\229\156\176\227\128\129\230\142\168\233\150\139\227\128\129\229\174\154\228\189\143\229\145\138\232\168\180\230\140\168\230\137\147\231\154\132\228\186\186\239\188\140\231\148\177\228\187\150\232\135\170\229\183\177\231\154\132\233\155\187\232\133\166\228\190\134\229\129\154
@@ -583,7 +585,7 @@ local function haltTick()
     if clock >= halt.next then halt.next = clock + 1; tellHalt() end
     getGameTime():setTimeOfDay(halt.tod)
 end
-local haltSafe = guard("\230\153\130\233\150\147\229\129\156\230\173\162", haltTick)
+local haltSafe = guard(_L("\230\153\130\233\150\147\229\129\156\230\173\162", 3597), haltTick)
 -- \231\182\147\233\169\151
 local xpBusy = false
 function H.xp(p, a)
@@ -694,23 +696,26 @@ function SC.odds(room, kind)
 end
 end
 local KEYS = { "F", "E", "D", "C", "B", "A", "S", "N", "L", "G" }
-local NAME = { "F \231\180\154", "E \231\180\154", "D \231\180\154", "C \231\180\154", "B \231\180\154", "A \231\180\154", "S \231\180\154", "\233\157\158\229\135\161\231\180\154", "\229\130\179\232\170\170\231\180\154", "\231\165\158\231\180\154" }
+local NAME = { _L("F \231\180\154", 3996), _L("E \231\180\154", 3997), _L("D \231\180\154", 3998), _L("C \231\180\154", 3999), _L("B \231\180\154", 4000), _L("A \231\180\154", 4001), _L("S \231\180\154", 4002), _L("\233\157\158\229\135\161\231\180\154", 2661), _L("\229\130\179\232\170\170\231\180\154", 2662), _L("\231\165\158\231\180\154", 2663) }
 local MARK = { "-", "", "+" }
 local ODDS = { 34, 26, 18, 11, 6.2, 3, 1.4, 0.7, 0.35, 0.15 }
 local function pick() local all = 0; for t = 1, 10 do all = all + ODDS[t] end; local r = random(0, all); for t = 1, 10 do if r < ODDS[t] then return t end r = r - ODDS[t] end return 1 end
+-- \229\144\141\229\173\151\230\140\137\230\156\141\229\139\153\229\153\168\231\154\132\232\170\158\232\168\128\232\181\183\239\188\140\231\142\169\229\174\182\230\137\147\233\150\139\232\131\140\229\140\133\230\153\130\229\134\141\230\143\155\230\136\144\232\135\170\229\183\177\231\154\132\232\170\158\232\168\128
+local EX = { [8] = "EX", [9] = "Legendary", [10] = "Divine" }
+local function nameOf(t, s, what) if EndLang.en then return (EX[t] or KEYS[t]) .. (s and MARK[s] or "") .. " Rank " .. EndLang.plain(what) end return EndLang.plain((s and (t >= 8 and NAME[t] .. MARK[s] or KEYS[t] .. MARK[s] .. _L(" \231\180\154", 254)) or NAME[t]) .. what) end
 local function drop(box, id, name, s) local it = instanceItem(id); if not it then return end if s then it:getModData().espS = s end it:setName(name); box:AddItem(it) end
-local onFill = guard("\230\142\137\232\144\189", function(room, kind, box)
+local onFill = guard(_L("\230\142\137\232\144\189", 4003), function(room, kind, box)
     if not instanceof(box, "ItemContainer") then return end
     local g = ModData.getOrCreate("EsperSrv")
     if not g.noPotion and random(0, 1) < PT.odds(room, kind) * (g.potLuck or 1) then
         local t, r = g.potAll and pick() or 1, ZombRand(100)
         local s = r < 45 and 1 or r < 85 and 2 or 3
-        drop(box, "Base.EsperPotion" .. KEYS[t], (t >= 8 and NAME[t] .. MARK[s] or KEYS[t] .. MARK[s] .. " \231\180\154") .. "\229\188\183\229\140\150\232\151\165\229\138\145", s)
+        drop(box, "Base.EsperPotion" .. KEYS[t], nameOf(t, s, _L("\229\188\183\229\140\150\232\151\165\229\138\145", 5903)), s)
     end
     if not g.noScroll and random(0, 1) < SC.odds(room, kind) * (g.scrLuck or 1) then
         local k = ZombRand(2) == 0 and "A" or "W"
         local t = (k == "A" and not g.awkAll or k == "W" and g.washF) and 1 or pick()
-        drop(box, "Base.EsperScroll" .. k .. KEYS[t], NAME[t] .. (k == "A" and "\232\166\186\233\134\146\229\141\183\232\187\184" or "\230\184\133\230\180\151\229\141\183\232\187\184"))
+        drop(box, "Base.EsperScroll" .. k .. KEYS[t], nameOf(t, nil, k == "A" and _L("\232\166\186\233\134\146\229\141\183\232\187\184", 3718) or _L("\230\184\133\230\180\151\229\141\183\232\187\184", 3719)))
     end
 end)
 Events.OnFillContainer.Add(onFill)
@@ -739,9 +744,9 @@ local function onCommand(m, cmd, p, a)
     local fn = H[cmd]
     if not fn then return end
     local ok, e = pcall(fn, p, a or {})
-    if not ok then print("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168 " .. tostring(cmd) .. " \229\135\186\233\140\175: " .. tostring(e)) end
+    if not ok then print(_L("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168 ", 3992) .. tostring(cmd) .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(e)) end
 end
 Events.OnClientCommand.Add(onCommand)
 -- \233\135\141\230\150\176\232\188\137\229\133\165\232\133\179\230\156\172\230\153\130\231\148\168
 function ESPSRV_OFF() Events.OnTick.Remove(onTick); Events.OnClientCommand.Remove(onCommand); Events.AddXP.Remove(onXp); Events.OnFillContainer.Remove(onFill) end
-print("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168\233\131\168\229\136\134\229\183\178\232\188\137\229\133\165")
+print(_L("[\232\182\133\232\131\189\229\138\155] \230\156\141\229\139\153\229\153\168\233\131\168\229\136\134\229\183\178\232\188\137\229\133\165", 4004))

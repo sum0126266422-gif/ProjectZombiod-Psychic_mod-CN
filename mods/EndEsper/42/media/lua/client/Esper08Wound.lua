@@ -31,11 +31,11 @@ function WD.roll(t, s)
 end
 -- \228\187\128\233\186\188\233\131\189\229\130\183\228\184\141\228\186\134\228\187\150\231\154\132\230\153\130\229\128\153\239\188\140\232\191\148\229\155\158\229\142\159\229\155\160
 function ES.guarded(p)
-    if ES.sum and ES.sum.god then return "\231\179\187\231\181\177\231\180\154\232\131\189\229\138\155" end
-    if p:isGodMod() then return "\228\184\138\229\184\157\230\168\161\229\188\143" end
+    if ES.sum and ES.sum.god then return _L("\231\179\187\231\181\177\231\180\154\232\131\189\229\138\155", 3636) end
+    if p:isGodMod() then return _L("\228\184\138\229\184\157\230\168\161\229\188\143", 14) end
     local ET = EndTrainer
     if not ET or not ET.has or not ET.has("trainer") or not ET.cheatOn then return nil end
-    if ET.cheatOn(p, "GodMod") then return "\228\184\138\229\184\157\230\168\161\229\188\143" end
+    if ET.cheatOn(p, "GodMod") then return _L("\228\184\138\229\184\157\230\168\161\229\188\143", 14) end
 end
 
 -- =====================================================================
@@ -49,7 +49,7 @@ local WHERE = {
     burn = { "Hand_L", "Hand_R", "ForeArm_L", "ForeArm_R", "UpperArm_L", "UpperArm_R", "Torso_Upper" },
     cut = ARMLEG, scratch = ARMLEG,
 }
-local WORD = { deep = "\230\183\177\229\186\166\229\130\183\229\143\163", bone = "\233\170\168\230\138\152", burn = "\231\135\146\229\130\183", cut = "\230\146\149\232\163\130", scratch = "\229\138\131\229\130\183" }
+local WORD = { deep = _L("\230\183\177\229\186\166\229\130\183\229\143\163", 5917), bone = _L("\233\170\168\230\138\152", 5918), burn = _L("\231\135\146\229\130\183", 5919), cut = _L("\230\146\149\232\163\130", 5920), scratch = _L("\229\138\131\229\130\183", 5921) }
 -- \232\151\165\229\138\145\229\190\158\232\163\161\233\157\162\229\163\158\239\188\154\232\161\128\231\174\161\231\136\134\233\150\139\227\128\129\233\170\168\233\160\173\233\140\175\228\189\141\227\128\129\229\133\167\229\135\186\232\161\128\227\128\129\229\152\148\229\144\144\227\128\130\229\141\183\232\187\184\229\190\158\229\164\150\233\157\162\231\135\146\239\188\154\230\137\139\229\146\140\230\137\139\232\135\130\231\135\146\229\130\183\227\128\129\233\170\168\230\138\152\227\128\129\229\130\183\229\143\163
 local BIG = { drink = { "deep", "bone", "inner" }, scroll = { "burn", "bone", "deep" } }
 local SMALL = { drink = { "cut", "sick" }, scroll = { "scratch", "cut" } }
@@ -76,10 +76,10 @@ local function hurt(p, kind, sev, used)
         local b = p:getBodyDamage():getBodyPart(BodyPartType.Torso_Lower)
         b:setAdditionalPain(max(b:getAdditionalPain(), 45))
         st:set(CharacterStat.ENDURANCE, st:get(CharacterStat.ENDURANCE) * 0.45)
-        return "\229\133\167\229\135\186\232\161\128"
+        return _L("\229\133\167\229\135\186\232\161\128", 3640)
     elseif kind == "sick" then
         st:set(CharacterStat.FOOD_SICKNESS, max(st:get(CharacterStat.FOOD_SICKNESS), 16 + sev * 9))
-        return "\229\153\129\229\191\131\229\152\148\229\144\144"
+        return _L("\229\153\129\229\191\131\229\152\148\229\144\144", 3641)
     end
     local b = pickPart(p, kind, used)
     if not b then return end
@@ -170,9 +170,9 @@ function ES.backlash(p, sty, sev, how, title)
         -- \230\133\152\229\143\171\230\156\131\229\188\149\228\190\134\233\153\132\232\191\145\231\154\132\230\174\173\229\177\141
         if not safe and sev >= 2 and ES.conf().loud then addSound(p, floor(x), floor(y), floor(z), 5 + sev * 3, 10) end
         local function tell(l)
-            local list = safe and safe .. "\228\191\157\232\173\183\228\186\134\228\189\160\239\188\140\230\178\146\230\156\137\229\143\151\229\130\183" or table.concat(l, "\227\128\129")
+            local list = safe and safe .. _L("\228\191\157\232\173\183\228\186\134\228\189\160\239\188\140\230\178\146\230\156\137\229\143\151\229\130\183", 3642) or table.concat(l, _L("\227\128\129", 70))
             if ES.scroll then ES.scroll.card(15, RED, title, list, 150 + sev * 26, 3.4 + sev * 0.3) end
-            ES.say(p, safe and list or "\229\143\151\229\130\183\228\186\134\239\188\154" .. list, safe ~= nil)
+            ES.say(p, safe and list or _L("\229\143\151\229\130\183\228\186\134\239\188\154", 3643) .. list, safe ~= nil)
             WD.last = { sev = sev, names = l, safe = safe }
         end
         if names then tell(names) else ES.onWounded = function(l) ES.onWounded = nil; local q = {}; for _, v in pairs(l) do q[#q + 1] = v end; if not p:isDead() then tell(q) end end end

@@ -156,9 +156,9 @@ end
 local function ready(n)
     local a, sub, d = ES.power()
     local s = ES.slotSkill(n, a, sub, d)
-    if not s then return nil, "\227\128\140" .. a.act[n].name .. "\227\128\141\229\141\135\229\136\176 " .. ES.rankShort(a.t, a.t == ES.LEG and 2 or 3) .. " \230\137\141\232\167\163\233\142\150" end
+    if not s then return nil, _L("\227\128\140", 53) .. a.act[n].name .. _L("\227\128\141\229\141\135\229\136\176 ", 3380) .. ES.rankShort(a.t, a.t == ES.LEG and 2 or 3) .. _L(" \230\137\141\232\167\163\233\142\150", 3381) end
     local left = ES.coolLeft(s.id)
-    if left > 0 then return nil, s.name .. " \229\134\183\229\141\187\228\184\173\239\188\140\233\130\132\232\166\129 " .. floor(left * 10 + 0.5) / 10 .. " \231\167\146" end
+    if left > 0 then return nil, s.name .. _L(" \229\134\183\229\141\187\228\184\173\239\188\140\233\130\132\232\166\129 ", 3383) .. floor(left * 10 + 0.5) / 10 .. _L(" \231\167\146", 2757) end
     return s
 end
 local function drop()                                  -- \228\184\141\230\148\190\228\186\134
@@ -205,7 +205,7 @@ local function release()
     local g = ES.conf()
     if (g.tapHint or 0) < 3 and ES.slotSkill(o.n) and ES.coolLeft(ES.slotSkill(o.n).id) <= 0 then
         g.tapHint = (g.tapHint or 0) + 1
-        ES.say(ES.me(), "\230\140\137\228\189\143 " .. ES.keyLabel(o.key) .. " \228\184\141\230\148\190\230\137\141\230\152\175\230\148\190\230\138\128\232\131\189\227\128\140" .. ES.slotSkill(o.n).name .. "\227\128\141\239\188\140\231\159\173\230\140\137\230\152\175\229\142\159\231\137\136\229\138\159\232\131\189", true)
+        ES.say(ES.me(), _L("\230\140\137\228\189\143 ", 3523) .. ES.keyLabel(o.key) .. _L(" \228\184\141\230\148\190\230\137\141\230\152\175\230\148\190\230\138\128\232\131\189\227\128\140", 3524) .. ES.slotSkill(o.n).name .. _L("\227\128\141\239\188\140\231\159\173\230\140\137\230\152\175\229\142\159\231\137\136\229\138\159\232\131\189", 3525), true)
     end
 end
 -- \233\172\134\230\137\139\239\188\140\230\137\147\229\135\186\229\142\187
@@ -267,7 +267,7 @@ local function tick()
         if t >= n0 + FULL + OVER and not ES.conf().holdKeep then ES.fireHold() end
     end
 end
-ES.holdTick = ES.guard("\232\147\132\229\138\155", tick)
+ES.holdTick = ES.guard(_L("\232\147\132\229\138\155", 3526), tick)
 
 -- =====================================================================
 -- \231\156\139\228\184\141\232\166\139\231\154\132\231\149\140\233\157\162\239\188\154\229\133\136\230\142\165\228\189\143\230\140\137\233\141\181
@@ -292,7 +292,7 @@ local function hookWalk()
 end
 -- \233\172\134\233\150\139\231\154\132\230\182\136\230\129\175\228\184\159\228\186\134\239\188\136\230\137\147\229\173\151\230\161\134\230\144\182\232\181\176\228\186\134\233\141\181\231\155\164\239\188\137\239\188\154\229\136\165\228\184\128\231\155\180\228\189\148\232\145\151
 function ES.ownTick() for k in pairs(own) do if not isKeyDown(k) then own[k] = nil end end end
-local pressG, releaseG = ES.guard("\230\140\137\228\184\139\230\138\128\232\131\189\233\141\181", function(el, key) own[key] = press(key) or nil; el.eat = own[key] end), ES.guard("\233\172\134\233\150\139\230\138\128\232\131\189\233\141\181", release)
+local pressG, releaseG = ES.guard(_L("\230\140\137\228\184\139\230\138\128\232\131\189\233\141\181", 3527), function(el, key) own[key] = press(key) or nil; el.eat = own[key] end), ES.guard(_L("\233\172\134\233\150\139\230\138\128\232\131\189\233\141\181", 3528), release)
 function EsperKeys:onKeyPress(key) self.eat = false; own[key] = nil; pressG(self, key) end
 function EsperKeys:onKeyRepeat(key) self.eat = own[key] end
 function EsperKeys:onKeyRelease(key) self.eat = own[key]; own[key] = nil; if self.eat and h and h.key == key then releaseG() end end
@@ -324,9 +324,9 @@ end
 if ES.holdHooks then for ev, fn in pairs(ES.holdHooks) do Events[ev].Remove(fn) end end
 ES.holdHooks = {
     OnTickEvenPaused = function() ES.holdTick(); if ES.holdSim then ES.holdSim() end end,
-    OnGameStart = ES.guard("\230\142\165\230\140\137\233\141\181", function() ES.catchKeys(true) end),
-    OnCreatePlayer = ES.guard("\230\142\165\230\140\137\233\141\181", function(i) if i == 0 and ES.keysOn then ES.catchKeys(true) end end),          -- \230\173\187\229\190\140\230\143\155\230\150\176\232\167\146\232\137\178\239\188\140\231\149\140\233\157\162\230\156\131\233\135\141\230\150\176\228\190\134\233\129\142
-    OnPlayerDeath = ES.guard("\233\172\134\233\150\139\230\138\128\232\131\189\233\141\181", function(who) if who == ES.me() then drop() end end),
+    OnGameStart = ES.guard(_L("\230\142\165\230\140\137\233\141\181", 3529), function() ES.catchKeys(true) end),
+    OnCreatePlayer = ES.guard(_L("\230\142\165\230\140\137\233\141\181", 3529), function(i) if i == 0 and ES.keysOn then ES.catchKeys(true) end end),          -- \230\173\187\229\190\140\230\143\155\230\150\176\232\167\146\232\137\178\239\188\140\231\149\140\233\157\162\230\156\131\233\135\141\230\150\176\228\190\134\233\129\142
+    OnPlayerDeath = ES.guard(_L("\233\172\134\233\150\139\230\138\128\232\131\189\233\141\181", 3528), function(who) if who == ES.me() then drop() end end),
 }
 for ev, fn in pairs(ES.holdHooks) do Events[ev].Add(fn) end
 if ES.me() then ES.catchKeys(true) end                  -- \233\135\141\230\150\176\232\188\137\229\133\165\232\133\179\230\156\172\230\153\130

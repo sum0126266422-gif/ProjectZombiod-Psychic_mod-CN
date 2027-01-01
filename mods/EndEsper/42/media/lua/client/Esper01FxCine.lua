@@ -371,5 +371,5 @@ local function tick()
     skinTick(isGamePaused() and dt * 0.35 or dt * FX.ts)
 end
 if ES.cineHooks then for ev, fn in pairs(ES.cineHooks) do Events[ev].Remove(fn) end end
-ES.cineHooks = { OnTickEvenPaused = ES.guard("\233\155\187\229\189\177\229\177\164", tick), OnPlayerDeath = ES.guard("\233\155\187\229\189\177\229\177\164\230\148\182\229\176\190", function(who) if who == getSpecificPlayer(0) then endSlow() end end) }
+ES.cineHooks = { OnTickEvenPaused = ES.guard(_L("\233\155\187\229\189\177\229\177\164", 2652), tick), OnPlayerDeath = ES.guard(_L("\233\155\187\229\189\177\229\177\164\230\148\182\229\176\190", 2653), function(who) if who == getSpecificPlayer(0) then endSlow() end end) }
 for ev, fn in pairs(ES.cineHooks) do Events[ev].Add(fn) end

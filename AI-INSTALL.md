@@ -1,6 +1,6 @@
 # Install instructions for AI agents
 
-You were asked to install three Project Zomboid (Build 42) mods from this repository: `EndEsper` (superpowers), `EndTrainer` (End-key trainer) and `EndTrainerBar` (quickbar). They belong together, always install all three. Answer the person in their own language (most likely Chinese).
+You were asked to install three Project Zomboid (Build 42) mods from this repository: `EndEsper` (superpowers), `EndTrainer` (End-key trainer) and `EndTrainerBar` (quickbar). They belong together, always install all three. Answer the person in their own language (most likely Chinese). An English package with the same script files is at https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-EN ; players of both packages can play together.
 
 The installer only writes inside the person's `Zomboid` folder, needs no administrator rights and deletes nothing: an older copy of the three mods is moved to `Zomboid/mods-backup`. Read `install.ps1` or `install.sh` before running it, they are short.
 

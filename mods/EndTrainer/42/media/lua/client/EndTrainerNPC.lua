@@ -51,8 +51,8 @@ NPC.DEFAULT = {
     oneHit = false,         -- \228\184\128\230\147\138\229\191\133\230\174\186
     dmg = 1, acc = 1, atkSpeed = 1, range = 0, multi = 1, armor = 0, regen = 0,
 }
-NPC.ROLE_CN = { mate = "\232\183\159\231\143\173", soldier = "\229\163\171\229\133\181", guard = "\229\174\136\232\161\155", civil = "\229\185\179\230\176\145", bandit = "\230\149\181\228\186\186" }
-NPC.MODE_CN = { follow = "\232\183\159\233\154\168", stay = "\229\190\133\229\145\189", guard = "\229\174\136\232\161\155", roam = "\233\150\146\233\128\155" }
+NPC.ROLE_CN = { mate = _L("\232\183\159\231\143\173", 1837), soldier = _L("\229\163\171\229\133\181", 1838), guard = _L("\229\174\136\232\161\155", 1839), civil = _L("\229\185\179\230\176\145", 1840), bandit = _L("\230\149\181\228\186\186", 1841) }
+NPC.MODE_CN = { follow = _L("\232\183\159\233\154\168", 1842), stay = _L("\229\190\133\229\145\189", 1843), guard = _L("\229\174\136\232\161\155", 1839), roam = _L("\233\150\146\233\128\155", 1844) }
 
 -- \232\136\138\231\137\136\239\188\136\230\174\173\229\177\141\232\186\171\233\171\148\239\188\137\232\183\159\231\143\173\231\154\132\232\168\173\231\189\174\232\189\137\230\136\144\230\150\176\231\137\136\239\188\155\228\187\165\229\137\141\231\181\166\228\187\150\229\128\145\231\154\132\230\157\177\232\165\191\232\174\138\230\136\144\231\156\159\231\137\169\229\147\129\230\148\190\233\128\178\232\131\140\229\140\133
 local function migrate(f)
@@ -77,7 +77,7 @@ end
 function ET.followers(player)
     local d = data(player)
     if d.follower and not d.followers then        -- \230\156\128\230\151\169\231\154\132\231\137\136\230\156\172\229\143\170\230\156\137\228\184\128\229\128\139\232\183\159\231\143\173
-        d.followers = { { uid = 1, name = "\232\183\159\231\143\173 1", outfit = d.follower.outfit, gender = d.follower.gender,
+        d.followers = { { uid = 1, name = _L("\232\183\159\231\143\173 1", 1845), outfit = d.follower.outfit, gender = d.follower.gender,
                           fight = d.follower.fight, mode = d.follower.stay and "stay" or "follow" } }
         d.follower = nil
     end
@@ -172,7 +172,7 @@ function NPC.quietEquip(fn)
     for _, h in ipairs(list) do h[1].Remove(h[2]); table.insert(removed, h) end
     local ok, err = pcall(fn)
     for _, h in ipairs(removed) do h[1].Add(h[2]) end
-    if not ok then print("[EndTrainer] NPC \232\163\157\229\130\153: " .. tostring(err)) end
+    if not ok then print(_L("[EndTrainer] NPC \232\163\157\229\130\153: ", 1846) .. tostring(err)) end
 end
 
 -- \228\184\128\229\160\134\231\137\169\229\147\129\232\163\161\229\147\170\228\186\155\230\152\175\228\189\160\231\181\166\228\187\150\231\154\132\239\188\154\231\153\188\231\154\132\232\163\157\229\130\153\239\188\136ET_kit\239\188\137\229\146\140\231\149\171\229\130\183\229\143\163\231\148\168\231\154\132\233\154\177\229\189\162\232\161\163\230\156\141\228\184\141\231\174\151\239\188\155\231\153\188\231\154\132\232\131\140\229\140\133\232\163\161\232\163\157\231\154\132\230\157\177\232\165\191\231\174\151
@@ -444,7 +444,7 @@ function NPC.saveBody(o)
     local n, f = o.z, o.f
     if not n or n:isDead() then return false end
     local ok, err = pcall(n.save, n, filePath(f.uid))
-    if not ok then print("[EndTrainer] \228\191\157\229\173\152 " .. tostring(f.name) .. ": " .. tostring(err)); return false end
+    if not ok then print(_L("[EndTrainer] \228\191\157\229\173\152 ", 1847) .. tostring(f.name) .. ": " .. tostring(err)); return false end
     f.saved = true
     NPC.rememberPos(o)
     return true
@@ -531,7 +531,7 @@ function NPC.spawn(player, f, x, y, z)
                 NPC.place(n, x, y, z)
                 dropDoubles(n)
             else
-                print("[EndTrainer] \232\174\128\229\143\150 " .. tostring(f.name) .. " \229\164\177\230\149\151\239\188\140\233\135\141\230\150\176\231\148\159\230\136\144: " .. tostring(errL))
+                print(_L("[EndTrainer] \232\174\128\229\143\150 ", 1848) .. tostring(f.name) .. _L(" \229\164\177\230\149\151\239\188\140\233\135\141\230\150\176\231\148\159\230\136\144: ", 1849) .. tostring(errL))
                 n:removeFromWorld(); n:removeFromSquare()
                 n = newBody(f, x, y, z)
             end
@@ -539,7 +539,7 @@ function NPC.spawn(player, f, x, y, z)
     end)
     restoreMe()
     if not ok or not n then
-        print("[EndTrainer] \231\148\159\230\136\144 NPC \229\164\177\230\149\151: " .. tostring(err))
+        print(_L("[EndTrainer] \231\148\159\230\136\144 NPC \229\164\177\230\149\151: ", 1850) .. tostring(err))
         return nil
     end
     local o = ET.fobj[f.uid] or {}
@@ -570,7 +570,7 @@ function NPC.spawn(player, f, x, y, z)
         end
     end)
     restoreMe()
-    if not okD then print("[EndTrainer] NPC \232\163\157\229\130\153: " .. tostring(errD)) end
+    if not okD then print(_L("[EndTrainer] NPC \232\163\157\229\130\153: ", 1846) .. tostring(errD)) end
     if f.homePos then o.home = { x = f.homePos[1], y = f.homePos[2], z = f.homePos[3] } end
     if f.mode ~= "follow" and not o.home then o.home = { x = x, y = y, z = z } end
     table.insert(NPC.live, o)
@@ -586,7 +586,7 @@ function NPC.later(player, f, what)
     if f.downed then return end
     f.later = f.later or {}
     f.later[what] = true
-    if player then say(player, f.name .. " \231\143\190\229\156\168\228\184\141\229\156\168\232\186\171\233\130\138\239\188\140\229\155\158\228\190\134\230\153\130\229\176\177\230\156\131\230\143\155\229\165\189") end
+    if player then say(player, f.name .. _L(" \231\143\190\229\156\168\228\184\141\229\156\168\232\186\171\233\130\138\239\188\140\229\155\158\228\190\134\230\153\130\229\176\177\230\156\131\230\143\155\229\165\189", 1851)) end
 end
 
 -- \228\187\150\228\184\141\229\156\168\228\186\134\239\188\140\231\155\175\232\145\151\228\187\150\231\154\132\230\174\173\229\177\141\232\166\129\233\166\172\228\184\138\229\191\152\230\142\137\228\187\150\227\128\130\228\184\141\231\132\182\233\129\138\230\136\178\230\156\131\232\174\147\229\174\131\230\142\165\232\145\151\229\146\172\239\188\140\230\137\190\228\184\141\229\136\176\228\187\150\231\171\153\231\154\132\230\160\188\229\173\144\229\176\177\230\149\180\229\128\139\233\128\128\229\155\158\228\184\187\232\143\156\229\150\174
@@ -845,7 +845,7 @@ local function turn(o, t, hours)
     if not ok then
         restoreMe()
         o.errs = (o.errs or 0) + 1
-        if o.errs == 1 or o.errs % 60 == 0 then print("[EndTrainer] NPC " .. tostring(o.f.name) .. " \229\135\186\233\140\175: " .. tostring(r)) end
+        if o.errs == 1 or o.errs % 60 == 0 then print("[EndTrainer] NPC " .. tostring(o.f.name) .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(r)) end
         if o.errs > 120 then                -- \228\184\128\231\155\180\229\135\186\233\140\175\239\188\154\230\148\182\232\181\183\228\190\134\239\188\140\231\168\141\229\190\140\233\135\141\230\150\176\231\148\159\230\136\144
             NPC.rememberPos(o)
             o.f.saved = nil
@@ -1024,9 +1024,9 @@ function NPC.onDeath(o, t)
     if NPC.isMine(f) and NPC.me then
         if back then
             o.respawnAt = t + max(1, f.reviveDelay or 10) * 1000
-            warn(NPC.me, f.name .. " \229\128\146\228\184\139\228\186\134\239\188\140" .. floor(f.reviveDelay or 10) .. " \231\167\146\229\190\140\229\155\158\228\190\134")
+            warn(NPC.me, f.name .. _L(" \229\128\146\228\184\139\228\186\134\239\188\140", 1852) .. floor(f.reviveDelay or 10) .. _L(" \231\167\146\229\190\140\229\155\158\228\190\134", 1853))
         else
-            warn(NPC.me, f.name .. " \233\153\163\228\186\161\228\186\134")
+            warn(NPC.me, f.name .. _L(" \233\153\163\228\186\161\228\186\134", 1854))
         end
     end
     NPC.updatePvp()
@@ -1092,7 +1092,7 @@ function NPC.revive(player, f)
             if sq then sq:removeCorpse(corpse, false) end
         end)
     end
-    say(player, f.name .. " \229\155\158\228\190\134\228\186\134", 140, 220, 255)
+    say(player, f.name .. _L(" \229\155\158\228\190\134\228\186\134", 1855), 140, 220, 255)
     return newO
 end
 
@@ -1124,7 +1124,7 @@ function NPC.returnThings(player, f)
     end
     return #list
 end
-function NPC.backText(n) return n > 0 and ("\239\188\140\228\189\160\231\181\166\233\129\142\231\154\132 " .. n .. " \228\187\182\230\157\177\232\165\191\230\148\190\229\155\158\228\189\160\232\131\140\229\140\133\228\186\134") or "" end
+function NPC.backText(n) return n > 0 and (_L("\239\188\140\228\189\160\231\181\166\233\129\142\231\154\132 ", 1856) .. n .. _L(" \228\187\182\230\157\177\232\165\191\230\148\190\229\155\158\228\189\160\232\131\140\229\140\133\228\186\134", 1857)) or "" end
 
 -- \229\177\141\233\171\148\231\148\159\230\136\144\230\153\130\232\168\152\228\184\139\228\190\134\239\188\140\229\190\169\230\180\187\230\153\130\229\165\189\230\138\138\230\157\177\232\165\191\229\184\182\229\155\158\228\190\134
 local function onDeadBody(body)
@@ -1153,11 +1153,11 @@ function ET.addFollower(player, opts)
     local d = data(player)
     d.mateNo = (d.mateNo or #NPC.byRole(player, "mate")) + 1
     opts = opts or {}
-    opts.name = opts.name or ("\232\183\159\231\143\173 " .. d.mateNo)
+    opts.name = opts.name or (_L("\232\183\159\231\143\173 ", 1858) .. d.mateNo)
     local f = NPC.create(player, opts)
     local x, y, z = NPC.freeSpot(player:getX(), player:getY(), player:getZ(), 2, 6)
     local o = NPC.spawn(player, f, x, y, z)
-    if o then say(player, f.name .. " \228\190\134\228\186\134"); NPC.greet(o) end
+    if o then say(player, f.name .. _L(" \228\190\134\228\186\134", 1859)); NPC.greet(o) end
     return f
 end
 
@@ -1169,7 +1169,7 @@ function ET.deleteFollower(player, uid, silent)
     ET.removeFollowerObj(uid)
     ET.fobj[uid] = nil
     table.remove(ET.followers(player), i)
-    if not silent then say(player, f.name .. " \229\183\178\233\155\162\233\150\139" .. NPC.backText(back)) end
+    if not silent then say(player, f.name .. _L(" \229\183\178\233\155\162\233\150\139", 1860) .. NPC.backText(back)) end
     return back
 end
 
@@ -1179,7 +1179,7 @@ function ET.cloneFollower(player, src)
         if k ~= "uid" and k ~= "pos" and k ~= "homePos" and k ~= "downed" and k ~= "saved" and k ~= "kills"
             and k ~= "deadCount" and k ~= "gifts" and type(v) ~= "table" then opts[k] = v end
     end
-    opts.name = src.name .. " \229\137\175\230\156\172"
+    opts.name = src.name .. _L(" \229\137\175\230\156\172", 1861)
     return ET.addFollower(player, opts)
 end
 
@@ -1211,7 +1211,7 @@ function ET.respawnFollower(player, f)
     U.try(function() back = NPC.returnThings(player, f) end)
     f.saved, f.downed, f.pos = nil, nil, nil
     local x, y, z = NPC.freeSpot(player:getX(), player:getY(), player:getZ(), 2, 6)
-    if NPC.spawn(player, f, x, y, z) then say(player, f.name .. " \229\183\178\233\135\141\230\150\176\231\148\159\230\136\144" .. NPC.backText(back)) end
+    if NPC.spawn(player, f, x, y, z) then say(player, f.name .. _L(" \229\183\178\233\135\141\230\150\176\231\148\159\230\136\144", 1862) .. NPC.backText(back)) end
 end
 
 -- \229\173\152\230\170\148 / \233\128\128\229\135\186\229\137\141\239\188\154\230\175\143\229\128\139\228\186\186\229\173\152\230\136\144\230\150\135\228\187\182\239\188\140\228\189\141\231\189\174\232\168\152\233\128\178\232\168\173\231\189\174
@@ -1240,12 +1240,12 @@ function NPC.clearAll()
     NPC.live, NPC.byBody = {}, {}
 end
 
-Events.OnTickEvenPaused.Add(ET._guarded("NPC \229\185\128\233\150\139\229\167\139", onFrameStart, "trainer"))
-Events.OnPlayerUpdate.Add(ET._guarded("NPC \230\155\180\230\150\176", onPlayerUpdate, "trainer"))
-Events.OnTick.Add(ET._guarded("NPC \233\169\133\229\139\149", onTick, "trainer"))
-Events.RenderOpaqueObjectsInWorld.Add(ET._guarded("NPC \231\149\171\233\157\162", onRender, "trainer"))
-Events.OnDeadBodySpawn.Add(ET._guarded("NPC \229\177\141\233\171\148", onDeadBody, "trainer"))
-Events.OnCharacterDeath.Add(ET._guarded("NPC \229\128\146\228\184\139", function(c)
+Events.OnTickEvenPaused.Add(ET._guarded(_L("NPC \229\185\128\233\150\139\229\167\139", 1863), onFrameStart, "trainer"))
+Events.OnPlayerUpdate.Add(ET._guarded(_L("NPC \230\155\180\230\150\176", 1864), onPlayerUpdate, "trainer"))
+Events.OnTick.Add(ET._guarded(_L("NPC \233\169\133\229\139\149", 1865), onTick, "trainer"))
+Events.RenderOpaqueObjectsInWorld.Add(ET._guarded(_L("NPC \231\149\171\233\157\162", 1866), onRender, "trainer"))
+Events.OnDeadBodySpawn.Add(ET._guarded(_L("NPC \229\177\141\233\171\148", 1867), onDeadBody, "trainer"))
+Events.OnCharacterDeath.Add(ET._guarded(_L("NPC \229\128\146\228\184\139", 1868), function(c)
     local o = NPC.byBody[c]
     if o then died(o) end
 end))

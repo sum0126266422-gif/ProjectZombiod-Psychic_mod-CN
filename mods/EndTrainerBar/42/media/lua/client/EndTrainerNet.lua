@@ -132,7 +132,7 @@ local function first(k, f) if ET._netO[k] == nil then ET._netO[k] = f end return
 local function hook(cls, m, fn)
     local idx = classOf(cls)
     local orig = idx and first(cls .. "." .. m, idx[m])
-    if not orig then print("[EndTrainer] \232\129\175\230\169\159\239\188\154\230\178\146\230\156\137 " .. cls .. "." .. m); return end
+    if not orig then print(_L("[EndTrainer] \232\129\175\230\169\159\239\188\154\230\178\146\230\156\137 ", 2324) .. cls .. "." .. m); return end
     idx[m] = function(self, ...) if depth > 0 then return fn(orig, self, ...) end return orig(self, ...) end
 end
 local function myBag(c)
@@ -197,7 +197,7 @@ function hookAll()
     ISButton.onMouseUp = function(self, x, y)
         local w, n = self.parent, 0
         while w and n < 8 do if w == ET.window then break end w, n = w.parent, n + 1 end
-        if w and w == ET.window and put then local ok, r = N.netRun(up, self, x, y); if not ok then print("[EndTrainer] \230\140\137\233\136\149 \229\135\186\233\140\175: " .. tostring(r)) end return r end
+        if w and w == ET.window and put then local ok, r = N.netRun(up, self, x, y); if not ok then print(_L("[EndTrainer] \230\140\137\233\136\149 \229\135\186\233\140\175: ", 2325) .. tostring(r)) end return r end
         return up(self, x, y)
     end
 end
@@ -211,10 +211,10 @@ local function hookUi()
     local keep = rawget(ETWindow, "etNetPages") or {}
     ETWindow.etNetPages = keep
     -- \232\129\175\230\169\159\230\153\130\230\149\180\233\160\129\233\131\189\231\148\168\228\184\141\228\186\134\231\154\132
-    for id, why in pairs({ follow = "\233\154\138\229\143\139", soldier = "\229\163\171\229\133\181", npc = "\229\133\182\228\187\150\228\186\186", death = "\229\190\169\230\180\187\233\187\158\229\146\140\230\173\187\228\186\161\229\138\159\232\131\189" }) do
+    for id, why in pairs({ follow = _L("\233\154\138\229\143\139", 2326), soldier = _L("\229\163\171\229\133\181", 1838), npc = _L("\229\133\182\228\187\150\228\186\186", 2327), death = _L("\229\190\169\230\180\187\233\187\158\229\146\140\230\173\187\228\186\161\229\138\159\232\131\189", 2328) }) do
         local f = keep[id] or ETWindow["page_" .. id]
         keep[id] = f
-        if f then ETWindow["page_" .. id] = function(self) if not put then return f(self) end self:label(why .. "\229\143\170\230\156\137\229\150\174\230\169\159\230\137\141\230\156\137\239\188\154\232\129\175\230\169\159\230\153\130\228\186\186\231\137\169\233\131\189\230\173\184\230\156\141\229\139\153\229\153\168\231\174\161\239\188\140\229\129\154\228\184\141\229\135\186\228\190\134", ET._ui.CX, ET._ui.CY + 10) end end
+        if f then ETWindow["page_" .. id] = function(self) if not put then return f(self) end self:label(why .. _L("\229\143\170\230\156\137\229\150\174\230\169\159\230\137\141\230\156\137\239\188\154\232\129\175\230\169\159\230\153\130\228\186\186\231\137\169\233\131\189\230\173\184\230\156\141\229\139\153\229\153\168\231\174\161\239\188\140\229\129\154\228\184\141\229\135\186\228\190\134", 2329), ET._ui.CX, ET._ui.CY + 10) end end
     end
 end
 -- \231\170\151\229\143\163\232\163\161\231\154\132\230\175\143\229\128\139\230\142\167\228\187\182\239\188\136\230\140\137\233\136\149\227\128\129\233\150\139\233\151\156\227\128\129\229\136\151\232\161\168\227\128\129\230\168\153\231\177\164\227\128\129\232\188\184\229\133\165\230\161\134\239\188\137\239\188\154\233\187\158\230\147\138\229\146\140\229\155\158\232\187\138\233\131\189\231\174\151\227\128\140\228\191\174\230\148\185\229\153\168\231\154\132\230\147\141\228\189\156\227\128\141\227\128\130\233\160\129\233\157\162\230\156\131\233\135\141\229\187\186\239\188\140\230\137\128\228\187\165\230\175\143\229\185\128\231\156\139\228\184\128\231\156\188\230\156\137\230\178\146\230\156\137\230\150\176\231\154\132
@@ -228,7 +228,7 @@ local function wrap(el)
             local g = function(...)
                 if not put then return f(...) end
                 local ok, r = N.netRun(f, ...)
-                if not ok then print("[EndTrainer] \231\149\140\233\157\162 \229\135\186\233\140\175: " .. tostring(r)) end
+                if not ok then print(_L("[EndTrainer] \231\149\140\233\157\162 \229\135\186\233\140\175: ", 2330) .. tostring(r)) end
                 return r
             end
             w[m], el[m] = g, g
@@ -269,7 +269,7 @@ function N.toggle()
     hookAll(); hookUi()
     reshow()
     if ET.window then wrapAll(ET.window, 1) end
-    if ET.window and not told then told = true; tell("\232\129\175\230\169\159\228\184\173\239\188\154\233\154\138\229\143\139\227\128\129\229\190\169\230\180\187\233\187\158\227\128\129\230\144\172\229\174\182\229\133\183\227\128\129\233\129\138\230\136\178\233\128\159\229\186\166\233\128\153\229\185\190\230\168\163\228\184\141\232\131\189\231\148\168\239\188\140\229\133\182\228\187\150\231\154\132\231\148\177\230\156\141\229\139\153\229\153\168\229\159\183\232\161\140") end
+    if ET.window and not told then told = true; tell(_L("\232\129\175\230\169\159\228\184\173\239\188\154\233\154\138\229\143\139\227\128\129\229\190\169\230\180\187\233\187\158\227\128\129\230\144\172\229\174\182\229\133\183\227\128\129\233\129\138\230\136\178\233\128\159\229\186\166\233\128\153\229\185\190\230\168\163\228\184\141\232\131\189\231\148\168\239\188\140\229\133\182\228\187\150\231\154\132\231\148\177\230\156\141\229\139\153\229\153\168\229\159\183\232\161\140", 2331)) end
 end
 
 -- \227\128\140\229\162\158\229\188\183\227\128\141\233\130\163\228\184\128\233\160\129\232\163\161\230\140\129\231\186\140\231\148\159\230\149\136\231\154\132\230\149\136\230\158\156\239\188\140\230\175\143\231\167\146\228\184\128\230\172\161
@@ -303,13 +303,13 @@ function N.setCheat(p, c, v)
     v = v and true or false
     data(p).cheats[c.id] = v
     local ok, e = pcall(flag, p, c, v)
-    if not ok then print("[EndTrainer] \232\129\175\230\169\159\233\150\139\233\151\156 " .. c.id .. ": " .. tostring(e)) end
+    if not ok then print(_L("[EndTrainer] \232\129\175\230\169\159\233\150\139\233\151\156 ", 2332) .. c.id .. ": " .. tostring(e)) end
 end
 function N.reapplySaved(p) for _, c in ipairs(ET.Cheats) do if data(p).cheats[c.id] then pcall(flag, p, c, true) end end end
-local function no(what) return function() tell(what .. "\229\156\168\232\129\175\230\169\159\230\153\130\228\184\141\232\131\189\231\148\168", true) end end
-N.setSpeed, N.spawnPeople, N.addFollower, N.untune = no("\230\148\185\233\129\138\230\136\178\233\128\159\229\186\166"), no("\231\148\159\230\136\144\228\186\186\231\137\169"), no("\230\139\155\229\139\159\233\154\138\229\143\139"), no("\230\129\162\229\190\169\229\142\159\229\187\160\230\128\167\232\131\189")
-N.setRespawn, N.killSelf = no("\229\190\169\230\180\187\233\187\158"), no("\230\173\187\228\186\161\229\138\159\232\131\189")
-N.startMoveObject, N.startMoveMode, N.moveObjectTo = no("\230\144\172\229\174\182\229\133\183"), no("\230\144\172\229\174\182\229\133\183"), no("\230\144\172\229\174\182\229\133\183")
+local function no(what) return function() tell(what .. _L("\229\156\168\232\129\175\230\169\159\230\153\130\228\184\141\232\131\189\231\148\168", 2333), true) end end
+N.setSpeed, N.spawnPeople, N.addFollower, N.untune = no(_L("\230\148\185\233\129\138\230\136\178\233\128\159\229\186\166", 2334)), no(_L("\231\148\159\230\136\144\228\186\186\231\137\169", 2335)), no(_L("\230\139\155\229\139\159\233\154\138\229\143\139", 2336)), no(_L("\230\129\162\229\190\169\229\142\159\229\187\160\230\128\167\232\131\189", 2337))
+N.setRespawn, N.killSelf = no(_L("\229\190\169\230\180\187\233\187\158", 873)), no(_L("\230\173\187\228\186\161\229\138\159\232\131\189", 2338))
+N.startMoveObject, N.startMoveMode, N.moveObjectTo = no(_L("\230\144\172\229\174\182\229\133\183", 2339)), no(_L("\230\144\172\229\174\182\229\133\183", 2339)), no(_L("\230\144\172\229\174\182\229\133\183", 2339))
 -- \229\146\140\228\191\174\230\148\185\229\153\168\229\144\140\228\184\128\228\187\189\228\187\163\231\162\188\239\188\140\230\143\155\229\136\176\230\156\141\229\139\153\229\153\168\228\184\138\229\159\183\232\161\140\239\188\136\233\153\132\232\191\145\231\154\132\233\150\128\227\128\129\231\174\177\229\173\144\227\128\129\228\189\156\231\137\169\227\128\129\230\168\185\227\128\129\229\139\149\231\137\169\227\128\129\230\174\173\229\177\141\239\188\137
 local function far(name, more) return function(p, ...) send("run", { f = name, a = { ... }, n = select("#", ...), g = ET.toGround(p) and true or nil, m = more }) end end
 for _, k in ipairs({ "spawnNPC", "zombieWave", "clearAnimals", "clearCorpses", "unlockNearby", "rerollLoot", "lootNearby", "pickupGround", "extinguish", "survivorHorde" }) do N[k] = far(k) end
@@ -337,29 +337,29 @@ function NM.findTake(p, rows, limit)
         r.near = nil
         for _, s in ipairs(r.spots) do if not s.gone then r.near = s; break end end
     end
-    if #l == 0 then tell("\230\178\146\230\156\137\229\143\175\228\187\165\230\139\191\231\154\132", true); return end
+    if #l == 0 then tell(_L("\230\178\146\230\156\137\229\143\175\228\187\165\230\139\191\231\154\132", 1509), true); return end
     ET.more.find.fresh = true
     while #l > 0 do local part = {}; for _ = 1, min(80, #l) do part[#part + 1] = table.remove(l, 1) end; send("take", { l = part, g = ET.toGround(p) and true or nil }) end
 end
-NM.setGender = no("\230\148\185\230\128\167\229\136\165")
+NM.setGender = no(_L("\230\148\185\230\128\167\229\136\165", 2340))
 function NM.generatorDo(p, what, r) send("run", { f = "generatorDo", a = { what, r }, n = 2, m = true }) end
-function N.saveNow() SendCommandToServer("/save"); tell("\229\183\178\232\174\147\230\156\141\229\139\153\229\153\168\229\173\152\230\170\148") end
+function N.saveNow() SendCommandToServer("/save"); tell(_L("\229\183\178\232\174\147\230\156\141\229\139\153\229\153\168\229\173\152\230\170\148", 2341)) end
 function N.teleport(...) N.netRun(O.teleport, ...) end
-function N.stopWeather(p) getClimateManager():transmitStopWeather(); send("nostorm"); tell("\233\155\168\233\155\170\233\155\183\230\154\180\229\183\178\229\129\156\230\173\162") end
-function N.helicopter(p, on) if on then SendCommandToServer("/chopper"); tell("\231\155\180\229\141\135\230\169\159\228\190\134\228\186\134\239\188\136\230\156\131\229\144\184\229\188\149\230\174\173\229\177\141\239\188\137") else tell("\232\129\175\230\169\159\230\153\130\231\155\180\229\141\135\230\169\159\232\166\129\231\173\137\229\174\131\232\135\170\229\183\177\233\163\155\232\181\176", true) end end
+function N.stopWeather(p) getClimateManager():transmitStopWeather(); send("nostorm"); tell(_L("\233\155\168\233\155\170\233\155\183\230\154\180\229\183\178\229\129\156\230\173\162", 638)) end
+function N.helicopter(p, on) if on then SendCommandToServer("/chopper"); tell(_L("\231\155\180\229\141\135\230\169\159\228\190\134\228\186\134\239\188\136\230\156\131\229\144\184\229\188\149\230\174\173\229\177\141\239\188\137", 640)) else tell(_L("\232\129\175\230\169\159\230\153\130\231\155\180\229\141\135\230\169\159\232\166\129\231\173\137\229\174\131\232\135\170\229\183\177\233\163\155\232\181\176", 2342), true) end end
 -- \230\184\133\230\174\173\229\177\141\239\188\154\233\129\138\230\136\178\232\135\170\229\183\177\231\154\132\231\174\161\231\144\134\229\147\161\229\145\189\228\187\164\230\156\131\229\144\140\230\153\130\233\128\154\231\159\165\230\137\128\230\156\137\228\186\186
 function N.clearZombies(p, r)
     if r then SendCommandToServer(string.format("/removezombies -x %d -y %d -z %d -radius %d", floor(p:getX()), floor(p:getY()), floor(p:getZ()), r)) else SendCommandToServer("/removezombies -remove true") end
-    tell(r and "\230\184\133\233\153\164\228\186\134\233\153\132\232\191\145 " .. r .. " \230\160\188\231\154\132\230\174\173\229\177\141" or "\230\184\133\233\153\164\228\186\134\229\133\168\233\131\168\230\174\173\229\177\141")
+    tell(r and _L("\230\184\133\233\153\164\228\186\134\233\153\132\232\191\145 ", 2343) .. r .. _L(" \230\160\188\231\154\132\230\174\173\229\177\141", 2344) or _L("\230\184\133\233\153\164\228\186\134\229\133\168\233\131\168\230\174\173\229\177\141", 2345))
 end
 function N.spawnVehicle(p, v)
     if not ET._ready(p) then return end
     send("veh", { n = v.full, x = floor(p:getX()), y = floor(p:getY()), key = ET.keyPlace and ET.keyPlace(p) or nil, max = data(p).vehAutoMax and true or nil })
 end
-local function car(p) local v = ET.currentVehicle(p); if not v then tell("\232\186\171\233\130\138\230\178\146\230\156\137\232\187\138\239\188\136\231\171\153\229\136\176\232\187\138\230\151\129\230\136\150\229\157\144\233\128\178\232\187\138\232\163\161\239\188\137", true) end return v end
+local function car(p) local v = ET.currentVehicle(p); if not v then tell(_L("\232\186\171\233\130\138\230\178\146\230\156\137\232\187\138\239\188\136\231\171\153\229\136\176\232\187\138\230\151\129\230\136\150\229\157\144\233\128\178\232\187\138\232\163\161\239\188\137", 614), true) end return v end
 local function carDo(what, said) return function(p, v) v = v or car(p); if v then send("vfix", { id = v:getId(), k = what }); tell(said) end end end
-N.vehicleRepair, N.vehicleFuel, N.vehicleKey, N.vehicleHotwire = carDo("repair", "\232\187\138\232\188\155\229\183\178\228\191\174\229\165\189"), carDo("fuel", "\230\178\185\229\183\178\229\138\160\230\187\191"), carDo("key", "\230\139\191\229\136\176\232\187\138\233\145\176\229\140\153"), carDo("wire", "\229\183\178\230\142\165\231\183\154\239\188\140\229\143\175\228\187\165\231\155\180\230\142\165\231\153\188\229\139\149")
-N.vehicleDelete, N.maxOutVehicle = carDo("del", "\232\187\138\229\183\178\229\136\170\230\142\137"), carDo("max", "\229\183\178\230\187\191\233\133\141\239\188\154\228\191\174\230\187\191\227\128\129\229\138\160\230\187\191\230\178\185\227\128\129\229\142\187\233\143\189\227\128\129\229\188\149\230\147\142\229\147\129\232\179\170 100")
+N.vehicleRepair, N.vehicleFuel, N.vehicleKey, N.vehicleHotwire = carDo("repair", _L("\232\187\138\232\188\155\229\183\178\228\191\174\229\165\189", 615)), carDo("fuel", _L("\230\178\185\229\183\178\229\138\160\230\187\191", 616)), carDo("key", _L("\230\139\191\229\136\176\232\187\138\233\145\176\229\140\153", 618)), carDo("wire", _L("\229\183\178\230\142\165\231\183\154\239\188\140\229\143\175\228\187\165\231\155\180\230\142\165\231\153\188\229\139\149", 619))
+N.vehicleDelete, N.maxOutVehicle = carDo("del", _L("\232\187\138\229\183\178\229\136\170\230\142\137", 2346)), carDo("max", _L("\229\183\178\230\187\191\233\133\141\239\188\154\228\191\174\230\187\191\227\128\129\229\138\160\230\187\191\230\178\185\227\128\129\229\142\187\233\143\189\227\128\129\229\188\149\230\147\142\229\147\129\232\179\170 100", 2347))
 function N.washVehicle(v) send("vfix", { id = v:getId(), k = "wash" }) end
 function N.unlockVehicle(v, lock) send("vfix", { id = v:getId(), k = "lock", on = lock and true or false }) end
 function N.closeVehicleDoors(v) send("vfix", { id = v:getId(), k = "shut" }) end
@@ -375,7 +375,7 @@ function N.clearWrecks(p, r) send("vfix", { k = "wrecks", r = r }) end
 -- \230\148\185\230\128\167\232\131\189\239\188\154\229\188\149\230\147\142\228\184\137\233\160\133\231\148\177\230\156\141\229\139\153\229\153\168\230\148\185\239\188\155\229\133\182\233\164\152\229\185\190\233\160\133\230\152\175\233\150\139\232\187\138\233\130\163\232\135\186\233\155\187\232\133\166\232\135\170\229\183\177\231\174\151\231\154\132\239\188\140\232\129\175\230\169\159\230\153\130\230\148\185\228\184\141\228\186\134
 function N.tune(v, id, x)
     local e = { quality = "q", power = "p", loud = "l" }
-    if not e[id] then tell("\233\128\153\228\184\128\233\160\133\229\156\168\232\129\175\230\169\159\230\153\130\228\184\141\232\131\189\230\148\185\239\188\136\229\188\149\230\147\142\229\147\129\232\179\170\227\128\129\229\139\149\229\138\155\227\128\129\233\159\179\233\135\143\229\143\175\228\187\165\239\188\137", true); return false end
+    if not e[id] then tell(_L("\233\128\153\228\184\128\233\160\133\229\156\168\232\129\175\230\169\159\230\153\130\228\184\141\232\131\189\230\148\185\239\188\136\229\188\149\230\147\142\229\147\129\232\179\170\227\128\129\229\139\149\229\138\155\227\128\129\233\159\179\233\135\143\229\143\175\228\187\165\239\188\137", 2348), true); return false end
     send("vfix", { id = v:getId(), k = "engine", [e[id]] = x })
     return true
 end
@@ -384,7 +384,7 @@ function N.demolishObject(p, o, corner) local sq, s = o:getSquare(), o:getSprite
 function N.placeTile(x, y, z, n, layers) send("place", { x = x, y = y, z = z, n = n, ov = layers and layers.overlay, at = layers and layers.attached }); return true end
 
 local R = {}
-function R.said(a) tell(a.s, a.bad); ISInventoryPage.dirtyUI() end
+function R.said(a) tell(EndLang.plain(a.s), a.bad); ISInventoryPage.dirtyUI() end
 -- \233\128\178\233\129\138\230\136\178\230\153\130\229\143\171\228\184\128\230\172\161\239\188\154mp = \230\152\175\228\184\141\230\152\175\232\129\175\230\169\159
 function ET.netSetup(mp, p)
     if put then
@@ -402,7 +402,7 @@ function ET.netSetup(mp, p)
     put = true
     level, askT, setT, mul = nil, 0, nil, nil
 end
-local netHook = function(m, cmd, a) if m == "EndTrainer" and R[cmd] then local ok, e = pcall(R[cmd], a or {}); if not ok then print("[EndTrainer] \232\129\175\230\169\159 " .. tostring(cmd) .. ": " .. tostring(e)) end end end
+local netHook = function(m, cmd, a) if m == "EndTrainer" and R[cmd] then local ok, e = pcall(R[cmd], a or {}); if not ok then print(_L("[EndTrainer] \232\129\175\230\169\159 ", 2349) .. tostring(cmd) .. ": " .. tostring(e)) end end end
 Events.OnServerCommand.Add(netHook)
 -- \233\135\141\230\150\176\232\188\137\229\133\165\232\133\179\230\156\172\230\153\130\231\148\168
 function ET.netOff() ET.netSetup(false); Events.OnTick.Remove(onTick); Events.OnServerCommand.Remove(netHook) end

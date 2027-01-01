@@ -6,4 +6,4 @@ author=End
 category=framework
 description=按 End 打開。物品、人物、隊友、車輛、建築、天氣、技能、傳送……全部都能改，帶等級的武器、各級藥劑和卷軸也在這裡拿。三個模組綁在一起，勾一個就全部勾上。聯機時只有服主能用，按 End 要先輸入密鑰；單機不用。
 require=\EndTrainerBar,\EndEsper
-modversion=1.3
+modversion=1.4

@@ -3,6 +3,8 @@
 -- =====================================================================
 if not isServer() then return end
 local MOD = "EndTrainer"
+local print0 = print
+local function print(s) print0(EndLang.plain(s)) end                  -- \230\156\141\229\139\153\229\153\168\228\184\138\231\154\132\230\150\135\229\173\151\229\184\182\232\145\151\231\183\168\232\153\159\239\188\136\230\175\143\229\128\139\231\142\169\229\174\182\231\156\139\229\136\176\232\135\170\229\183\177\231\154\132\232\170\158\232\168\128\239\188\137\239\188\140\229\175\171\233\128\178\230\151\165\232\170\140\230\153\130\230\143\155\230\136\144\230\153\174\233\128\154\230\150\135\229\173\151
 local floor, min, max = math.floor, math.min, math.max
 local function boss(p) return tostring(p:getAccessLevel()):lower() == "admin" end
 local function say(p, s) sendServerCommand(p, MOD, "said", { s = s }) end
@@ -44,7 +46,7 @@ local function make(a)
     local it = instanceItem(a.t)
     if not it then return nil end
     local ok, e = pcall(dress, it, a)
-    if not ok then print("[EndTrainer] \230\156\141\229\139\153\229\153\168 \233\128\160\231\137\169: " .. tostring(e)) end
+    if not ok then print(_L("[EndTrainer] \230\156\141\229\139\153\229\153\168 \233\128\160\231\137\169: ", 2631) .. tostring(e)) end
     if type(a.ct) == "table" and instanceof(it, "InventoryContainer") then for _, q in pairs(a.ct) do local x = make(q); if x then it:getInventory():AddItem(x) end end end
     return it
 end
@@ -208,7 +210,7 @@ end
 local ET, M, jobs, ground = {}, {}, {}, false
 local ISInventoryPage = { dirtyUI = function() end }
 local function enqueue(fn) jobs[#jobs + 1] = fn end
-local function try(fn, ...) local ok, e = pcall(fn, ...); if not ok then print("[EndTrainer] \230\156\141\229\139\153\229\153\168: " .. tostring(e)) end return ok end
+local function try(fn, ...) local ok, e = pcall(fn, ...); if not ok then print(_L("[EndTrainer] \230\156\141\229\139\153\229\153\168: ", 2632) .. tostring(e)) end return ok end
 ET.toGround = function() return ground end
 local function batch(count, fn, done, per)
     local made, i = 0, 0
@@ -240,7 +242,7 @@ local function trOpt(key)
 end
 function ET.noZombies(player)
     if getSandboxOptions():getOptionByName("Zombies"):getValue() ~= 6 then return false end
-    warn(player, "\233\128\153\229\128\139\229\173\152\230\170\148\231\154\132\230\178\153\231\155\146\232\168\173\231\189\174\232\163\161\230\178\146\230\156\137\230\174\173\229\177\141\239\188\140\229\133\136\229\136\176\227\128\140\230\178\153\231\155\146\232\168\173\231\189\174\227\128\141\233\160\129\230\138\138\230\174\173\229\177\141\230\149\184\233\135\143\230\148\185\230\136\144\229\136\165\231\154\132")
+    warn(player, _L("\233\128\153\229\128\139\229\173\152\230\170\148\231\154\132\230\178\153\231\155\146\232\168\173\231\189\174\232\163\161\230\178\146\230\156\137\230\174\173\229\177\141\239\188\140\229\133\136\229\136\176\227\128\140\230\178\153\231\155\146\232\168\173\231\189\174\227\128\141\233\160\129\230\138\138\230\174\173\229\177\141\230\149\184\233\135\143\230\148\185\230\136\144\229\136\165\231\154\132", 500))
     return true
 end
 function ET._isWater(sq)
@@ -270,7 +272,7 @@ function ET._openSpot(px, py, pz, spread, minD)
 end
 function ET._ready(player)
     if player:getCurrentSquare() then return true end
-    warn(player, "\229\156\176\229\156\150\233\130\132\229\156\168\232\174\128\229\143\150\239\188\140\231\173\137\228\184\128\229\133\169\231\167\146\229\134\141\230\140\137")
+    warn(player, _L("\229\156\176\229\156\150\233\130\132\229\156\168\232\174\128\229\143\150\239\188\140\231\173\137\228\184\128\229\133\169\231\167\146\229\134\141\230\140\137", 501))
     return false
 end
 function ET.spawnNPC(player, count, opts)
@@ -280,7 +282,7 @@ function ET.spawnNPC(player, count, opts)
     local fc = nil
     if opts.gender == 1 then fc = 0 elseif opts.gender == 2 then fc = 100 end
     local spread = 8 + math.floor(math.sqrt(count))     -- \228\186\186\232\182\138\229\164\154\233\139\170\229\190\151\232\182\138\233\150\139
-    if count > 50 then say(player, "\230\173\163\229\156\168\231\148\159\230\136\144 " .. count .. " \233\154\187\230\174\173\229\177\141...", 255, 200, 120) end
+    if count > 50 then say(player, _L("\230\173\163\229\156\168\231\148\159\230\136\144 ", 68) .. count .. _L(" \233\154\187\230\174\173\229\177\141...", 502), 255, 200, 120) end
     batch(count, function()
         local x, y, z = ET._openSpot(px, py, pz, spread, 3)
         local arr = addZombiesInOutfit(x, y, z, 1, opts.outfit, fc, opts.crawler or false, false,
@@ -291,9 +293,9 @@ function ET.spawnNPC(player, count, opts)
             local z = arr:get(i)
             if opts.passive then pcall(function() z:setNoTeeth(true) end) end
         end
-    end, function(made) say(player, "\231\148\159\230\136\144\228\186\134 " .. made .. " \233\154\187\230\174\173\229\177\141", 255, 200, 120) end)
+    end, function(made) say(player, _L("\231\148\159\230\136\144\228\186\134 ", 503) .. made .. _L(" \233\154\187\230\174\173\229\177\141", 504), 255, 200, 120) end)
 end
-local DIR8 = { "\230\157\177", "\230\157\177\229\141\151", "\229\141\151", "\232\165\191\229\141\151", "\232\165\191", "\232\165\191\229\140\151", "\229\140\151", "\230\157\177\229\140\151" }
+local DIR8 = { _L("\230\157\177", 505), _L("\230\157\177\229\141\151", 506), _L("\229\141\151", 507), _L("\232\165\191\229\141\151", 508), _L("\232\165\191", 509), _L("\232\165\191\229\140\151", 510), _L("\229\140\151", 511), _L("\230\157\177\229\140\151", 512) }
 function ET.dirName(dx, dy) return DIR8[math.floor((math.deg(math.atan2(dy, dx)) + 382.5) / 45) % 8 + 1] end
 function ET.zombieWave(player, count)
     if ET.noZombies(player) then return end
@@ -317,17 +319,17 @@ function ET.zombieWave(player, count)
         return false
     end, function(made)
         addSound(player, math.floor(px), math.floor(py), pz, 60, 60)
-        warn(player, "\229\177\141\230\189\174\229\190\158" .. ET.dirName(math.cos(a), math.sin(a)) .. "\233\130\138\228\190\134\228\186\134\239\188\129" .. made .. " \233\154\187")
+        warn(player, _L("\229\177\141\230\189\174\229\190\158", 513) .. ET.dirName(math.cos(a), math.sin(a)) .. _L("\233\130\138\228\190\134\228\186\134\239\188\129", 514) .. made .. _L(" \233\154\187", 515))
     end)
 end
 ET.AnimalClasses = {
-    { id = "livestock", name = "\229\174\182\231\149\156",     groups = { "cow", "pig", "sheep" } },
-    { id = "poultry",   name = "\229\174\182\231\166\189",     groups = { "chicken", "turkey" } },
-    { id = "wild",      name = "\233\135\142\231\148\159\229\139\149\231\137\169", groups = { "deer", "rabbit", "raccoon" } },
-    { id = "rodent",    name = "\233\188\160\233\161\158",     groups = { "mouse", "rat" } },
+    { id = "livestock", name = _L("\229\174\182\231\149\156", 516),     groups = { "cow", "pig", "sheep" } },
+    { id = "poultry",   name = _L("\229\174\182\231\166\189", 517),     groups = { "chicken", "turkey" } },
+    { id = "wild",      name = _L("\233\135\142\231\148\159\229\139\149\231\137\169", 518), groups = { "deer", "rabbit", "raccoon" } },
+    { id = "rodent",    name = _L("\233\188\160\233\161\158", 519),     groups = { "mouse", "rat" } },
 }
-local ANIMAL_GROUP_CN_FIX = { mouse = "\229\174\182\233\188\160", rat = "\229\164\167\233\188\160" }
-local STAGE_ORDER = { ["\229\133\172"] = 1, ["\230\175\141"] = 2, ["\229\185\188\229\180\189"] = 3 }
+local ANIMAL_GROUP_CN_FIX = { mouse = _L("\229\174\182\233\188\160", 520), rat = _L("\229\164\167\233\188\160", 521) }
+local STAGE_ORDER = { [_L("\229\133\172", 522)] = 1, [_L("\230\175\141", 523)] = 2, [_L("\229\185\188\229\180\189", 524)] = 3 }
 function ET.getAnimals()
     if ET.animalCache then return ET.animalCache end
     local list = {}
@@ -342,9 +344,9 @@ function ET.getAnimals()
             local group = ANIMAL_GROUP_CN_FIX[gid] or tr("IGUI_Animal_Group_" .. gid, gid)
             local tname = tr("IGUI_AnimalType_" .. typeId, typeId)
             -- \229\133\172 / \230\175\141 / \229\185\188\229\180\189\239\188\154\231\156\139\233\129\138\230\136\178 Lua \229\174\154\231\190\169\232\163\161\231\154\132 male / female \230\168\153\232\168\152\239\188\140\229\133\169\229\128\139\233\131\189\230\178\146\230\156\137\229\176\177\230\152\175\229\185\188\229\180\189
-            local stage = "\229\185\188\229\180\189"
+            local stage = _L("\229\185\188\229\180\189", 524)
             local ld = AnimalDefinitions and AnimalDefinitions.animals and AnimalDefinitions.animals[typeId]
-            if ld and ld.male then stage = "\229\133\172" elseif ld and ld.female then stage = "\230\175\141" end
+            if ld and ld.male then stage = _L("\229\133\172", 522) elseif ld and ld.female then stage = _L("\230\175\141", 523) end
             local breeds = def:getBreeds()
             for b = 0, breeds:size() - 1 do
                 local breed = breeds:get(b)
@@ -381,9 +383,9 @@ function ET.spawnAnimalFamily(player, a, babies)
         end)
         if ok then made = made + 1 end
     end
-    one(fam["\229\133\172"]); one(fam["\230\175\141"])
-    for _ = 1, babies or 2 do one(fam["\229\185\188\229\180\189"]) end
-    say(player, "\231\148\159\230\136\144\228\186\134\228\184\128\229\174\182" .. a.breedName .. a.group .. "\239\188\136" .. made .. " \233\154\187\239\188\137")
+    one(fam[_L("\229\133\172", 522)]); one(fam[_L("\230\175\141", 523)])
+    for _ = 1, babies or 2 do one(fam[_L("\229\185\188\229\180\189", 524)]) end
+    say(player, _L("\231\148\159\230\136\144\228\186\134\228\184\128\229\174\182", 525) .. a.breedName .. (EndLang.en and " " or "") .. a.group .. _L("\239\188\136", 220) .. made .. _L(" \233\154\187\239\188\137", 526))
 end
 function ET.spawnAnimal(player, a, count)
     if not ET._ready(player) then return end
@@ -394,7 +396,7 @@ function ET.spawnAnimal(player, a, count)
         local x, y, z = ET._openSpot(sq:getX(), sq:getY(), sq:getZ(), spread, 1)
         local an = addAnimal(getCell(), x, y, z, a.def:getAnimalType(), a.breed, false)
         an:addToWorld()
-    end, function(n) say(player, "\231\148\159\230\136\144\228\186\134 " .. n .. " \233\154\187" .. a.type) end)
+    end, function(n) say(player, _L("\231\148\159\230\136\144\228\186\134 ", 503) .. n .. _L(" \233\154\187", 5874) .. a.type) end)
 end
 function ET.clearAnimals(player)
     local list, n = getCell():getObjectListForLua(), 0
@@ -402,7 +404,7 @@ function ET.clearAnimals(player)
         local a = list:get(i - 1)
         if instanceof(a, "IsoAnimal") then pcall(function() a:remove() end); n = n + 1 end
     end
-    say(player, "\230\184\133\233\153\164\228\186\134 " .. n .. " \233\154\187\229\139\149\231\137\169")
+    say(player, _L("\230\184\133\233\153\164\228\186\134 ", 527) .. n .. _L(" \233\154\187\229\139\149\231\137\169", 528))
 end
 function ET.survivorHorde(player)
     if not ET._ready(player) or ET.noZombies(player) then return end
@@ -417,7 +419,7 @@ function ET.survivorHorde(player)
         local x, y = math.floor(px + math.cos(a) * r), math.floor(py + math.sin(a) * r)
         if free(x, y) then cx, cy = x, y; break end
     end
-    if not cx then warn(player, "\233\153\132\232\191\145\230\178\146\230\156\137\231\169\186\229\156\176\239\188\140\230\143\155\229\128\139\229\156\176\230\150\185\229\134\141\232\169\166"); return end
+    if not cx then warn(player, _L("\233\153\132\232\191\145\230\178\146\230\156\137\231\169\186\229\156\176\239\188\140\230\143\155\229\128\139\229\156\176\230\150\185\229\134\141\232\169\166", 675)); return end
     local lead = { "Survivalist", "Survivalist02", "Survivalist03", "Survivalist04", "Survivalist05" }
     batch(ZombRand(12, 18), function(i)
         for _ = 1, 10 do
@@ -429,7 +431,7 @@ function ET.survivorHorde(player)
         end
         return false
     end, function(made)
-        say(player, ET.dirName(cx - px, cy - py) .. "\233\130\138\228\190\134\228\186\134 " .. made .. " \233\154\187\230\174\173\229\177\141\239\188\140\233\160\152\233\160\173\231\154\132\229\133\169\229\128\139\230\152\175\229\185\184\229\173\152\232\128\133\239\188\140\232\186\171\228\184\138\230\156\137\231\137\169\232\179\135")
+        say(player, ET.dirName(cx - px, cy - py) .. _L("\233\130\138\228\190\134\228\186\134 ", 676) .. made .. _L(" \233\154\187\230\174\173\229\177\141\239\188\140\233\160\152\233\160\173\231\154\132\229\133\169\229\128\139\230\152\175\229\185\184\229\173\152\232\128\133\239\188\140\232\186\171\228\184\138\230\156\137\231\137\169\232\179\135", 677))
     end)
 end
 local function ourBody(player, b)
@@ -458,7 +460,7 @@ function ET.clearCorpses(player, radius)
             end
         end
     end
-    say(player, "\230\184\133\233\153\164\228\186\134 " .. n .. " \229\133\183\229\177\141\233\171\148" .. (kept > 0 and ("\239\188\155" .. kept .. " \229\133\183\230\152\175\228\189\160\230\136\150\233\154\138\229\143\139\231\149\153\228\184\139\231\154\132\239\188\140\232\186\171\228\184\138\233\130\132\230\156\137\230\157\177\232\165\191\239\188\140\230\178\146\229\139\149") or ""))
+    say(player, _L("\230\184\133\233\153\164\228\186\134 ", 527) .. n .. _L(" \229\133\183\229\177\141\233\171\148", 633) .. (kept > 0 and (_L("\239\188\155", 634) .. kept .. _L(" \229\133\183\230\152\175\228\189\160\230\136\150\233\154\138\229\143\139\231\149\153\228\184\139\231\154\132\239\188\140\232\186\171\228\184\138\233\130\132\230\156\137\230\157\177\232\165\191\239\188\140\230\178\146\229\139\149", 635)) or ""))
 end
 local function forSquares(player, radius, fn)
     local cell = getCell()
@@ -495,7 +497,7 @@ function ET.unlockNearby(player, radius)
             if isServer() and (instanceof(o, "IsoDoor") or instanceof(o, "IsoWindow") or instanceof(o, "IsoThumpable")) then o:sync() end
         end
     end)
-    say(player, "\232\167\163\233\142\150\228\186\134\233\153\132\232\191\145 " .. n .. " \230\137\135\233\150\128\231\170\151")
+    say(player, _L("\232\167\163\233\142\150\228\186\134\233\153\132\232\191\145 ", 645) .. n .. _L(" \230\137\135\233\150\128\231\170\151", 646))
 end
 local function eachContainer(player, radius, fn)
     forSquares(player, radius, function(sq)
@@ -544,7 +546,7 @@ function ET.rerollLoot(player, radius)
         n = n + 1
     end)
     ISInventoryPage.dirtyUI()
-    say(player, "\233\135\141\230\150\176\231\148\159\230\136\144\228\186\134 " .. n .. " \229\128\139\229\174\185\229\153\168\231\154\132\230\136\176\229\136\169\229\147\129")
+    say(player, _L("\233\135\141\230\150\176\231\148\159\230\136\144\228\186\134 ", 650) .. n .. _L(" \229\128\139\229\174\185\229\153\168\231\154\132\230\136\176\229\136\169\229\147\129", 651))
 end
 function ET.pickupGround(player, radius)
     local list = {}
@@ -552,7 +554,7 @@ function ET.pickupGround(player, radius)
         local wos = sq:getWorldObjects()
         for i = wos:size() - 1, 0, -1 do table.insert(list, { sq, wos:get(i) }) end
     end)
-    if #list == 0 then say(player, "\233\153\132\232\191\145\229\156\176\228\184\138\230\178\146\230\156\137\230\157\177\232\165\191"); return end
+    if #list == 0 then say(player, _L("\233\153\132\232\191\145\229\156\176\228\184\138\230\178\146\230\156\137\230\157\177\232\165\191", 652)); return end
     local inv = player:getInventory()
     batch(#list, function(i)
         local sq, wo = list[i][1], list[i][2]
@@ -564,14 +566,14 @@ function ET.pickupGround(player, radius)
         ET.freshId(inv, item)
         inv:AddItem(item)
         if isServer() then sendAddItemToContainer(inv, item) end
-    end, function(n) say(player, "\230\146\191\232\181\183\228\186\134 " .. n .. " \228\187\182\231\137\169\229\147\129") end)
+    end, function(n) say(player, _L("\230\146\191\232\181\183\228\186\134 ", 653) .. n .. _L(" \228\187\182\231\137\169\229\147\129", 216)) end)
 end
 function ET.extinguish(player, radius)
     local n = 0
     forSquares(player, radius, function(sq)
         if sq:haveFire() then pcall(function() sq:stopFire(); if isServer() then sq:transmitStopFire() end end); n = n + 1 end
     end)
-    say(player, n > 0 and ("\230\146\178\230\187\133\228\186\134 " .. n .. " \232\153\149\231\129\171") or "\233\153\132\232\191\145\230\178\146\230\156\137\231\129\171")
+    say(player, n > 0 and (_L("\230\146\178\230\187\133\228\186\134 ", 654) .. n .. _L(" \232\153\149\231\129\171", 655)) or _L("\233\153\132\232\191\145\230\178\146\230\156\137\231\129\171", 656))
 end
 function ET._moveGroup(obj)
     local list = {}
@@ -609,14 +611,14 @@ function ET.objectName(obj)
     end)
     if name and name ~= "" then return name end
     local function has(flag) return ET._objHas(obj, flag) end
-    if instanceof(obj, "IsoDoor") or (instanceof(obj, "IsoThumpable") and obj:isDoor()) then return "\233\150\128" end
-    if instanceof(obj, "IsoWindow") then return "\231\170\151\230\136\182" end
-    if instanceof(obj, "IsoTree") then return "\230\168\185" end
-    if has(IsoFlagType.WallN) or has(IsoFlagType.WallW) or has(IsoFlagType.WallNW) then return "\231\137\134" end
-    if has(IsoFlagType.HoppableN) or has(IsoFlagType.HoppableW) then return "\231\159\174\231\137\134/\230\159\181\230\172\132" end
-    if has(IsoFlagType.solidfloor) then return "\229\156\176\233\157\162/\229\156\176\230\157\191" end
-    if has(IsoFlagType.vegitation) then return "\230\164\141\231\137\169" end
-    return "\231\137\169\233\171\148"
+    if instanceof(obj, "IsoDoor") or (instanceof(obj, "IsoThumpable") and obj:isDoor()) then return _L("\233\150\128", 1249) end
+    if instanceof(obj, "IsoWindow") then return _L("\231\170\151\230\136\182", 1250) end
+    if instanceof(obj, "IsoTree") then return _L("\230\168\185", 1251) end
+    if has(IsoFlagType.WallN) or has(IsoFlagType.WallW) or has(IsoFlagType.WallNW) then return _L("\231\137\134", 1252) end
+    if has(IsoFlagType.HoppableN) or has(IsoFlagType.HoppableW) then return _L("\231\159\174\231\137\134/\230\159\181\230\172\132", 1253) end
+    if has(IsoFlagType.solidfloor) then return _L("\229\156\176\233\157\162/\229\156\176\230\157\191", 1254) end
+    if has(IsoFlagType.vegitation) then return _L("\230\164\141\231\137\169", 1255) end
+    return _L("\231\137\169\233\171\148", 1256)
 end
 function ET._objHas(o, flag)
     local props = o:getProperties()
@@ -644,7 +646,7 @@ function ET.emptyObject(player, obj, fill)
 end
 function ET.packUpObject(player, obj)
     local home = obj:getSquare()
-    if not home or not ET._isMoveableObj(obj) then warn(player, "\233\128\153\229\128\139\230\148\182\228\184\141\232\181\183\228\190\134"); return end
+    if not home or not ET._isMoveableObj(obj) then warn(player, _L("\233\128\153\229\128\139\230\148\182\228\184\141\232\181\183\228\190\134", 1266)); return end
     local name = ET.objectName(obj)
     local inv = player:getInventory()
     local before, squares = {}, {}
@@ -683,14 +685,14 @@ function ET.packUpObject(player, obj)
         local it = items:get(i)
         if not before[it] then table.insert(got, it) end
     end
-    if #got == 0 then warn(player, "\230\148\182\228\184\141\232\181\183\228\190\134\239\188\154" .. name); return end
+    if #got == 0 then warn(player, _L("\230\148\182\228\184\141\232\181\183\228\190\134\239\188\154", 1267) .. name); return end
     for i, it in ipairs(got) do
         local packed = it:getFullType() .. "_Packed"
         local np = getScriptManager():FindItem(packed) and instanceItem(packed)
         if np then inv:Remove(it); inv:AddItem(np); got[i] = np end
     end
-    say(player, "\230\148\182\232\181\183\228\186\134\239\188\154" .. (#got > 1 and (name .. "\239\188\136" .. #got .. " \228\187\182\239\188\140\233\131\189\229\156\168\232\131\140\229\140\133\232\163\161\239\188\137") or got[1]:getDisplayName())
-        .. (left > 0 and ("\239\188\140\232\163\161\233\157\162\231\154\132 " .. left .. " \228\187\182\230\157\177\232\165\191\230\148\190\229\156\168\229\156\176\228\184\138\228\186\134") or ""))
+    say(player, _L("\230\148\182\232\181\183\228\186\134\239\188\154", 1268) .. (#got > 1 and (name .. _L("\239\188\136", 220) .. #got .. _L(" \228\187\182\239\188\140\233\131\189\229\156\168\232\131\140\229\140\133\232\163\161\239\188\137", 1269)) or got[1]:getDisplayName())
+        .. (left > 0 and (_L("\239\188\140\232\163\161\233\157\162\231\154\132 ", 1270) .. left .. _L(" \228\187\182\230\157\177\232\165\191\230\148\190\229\156\168\229\156\176\228\184\138\228\186\134", 1271)) or ""))
 end
 function ET._partContainer(veh, id)
     local part = veh:getPartById(id)
@@ -766,9 +768,9 @@ function M.farmDo(p, what, radius)
         elseif what == "harvest" then if pl:canHarvest() then SFarmingSystem.instance:harvest(pl, p); n = n + 1 end
         elseif what == "dead" then if not pl:isAlive() then SFarmingSystem.instance:removePlant(pl); n = n + 1 end end
     end
-    local text = { ripen = "\230\163\181\228\189\156\231\137\169\230\136\144\231\134\159\228\186\134\239\188\140\229\143\175\228\187\165\230\148\182\228\186\134", grow = "\230\163\181\228\189\156\231\137\169\233\149\183\228\186\134\228\184\128\230\136\170", water = "\230\163\181\228\189\156\231\137\169\230\190\134\229\165\189\230\176\180\228\186\134", cure = "\230\163\181\228\189\156\231\137\169\231\151\133\232\159\178\229\174\179\229\146\140\233\155\156\232\141\137\233\131\189\230\178\146\228\186\134",
-        harvest = "\230\163\181\228\189\156\231\137\169\230\148\182\229\165\189\228\186\134\239\188\136\229\156\168\232\131\140\229\140\133\232\163\161\239\188\137", dead = "\230\163\181\230\158\175\230\173\187\231\154\132\230\184\133\230\142\137\228\186\134" }
-    if n > 0 then say(p, n .. " " .. text[what]) else warn(p, #list == 0 and ("\233\153\132\232\191\145 " .. radius .. " \230\160\188\230\178\146\230\156\137\231\168\174\230\157\177\232\165\191") or "\230\178\146\230\156\137\233\156\128\232\166\129\232\153\149\231\144\134\231\154\132\228\189\156\231\137\169") end
+    local text = { ripen = _L("\230\163\181\228\189\156\231\137\169\230\136\144\231\134\159\228\186\134\239\188\140\229\143\175\228\187\165\230\148\182\228\186\134", 1530), grow = _L("\230\163\181\228\189\156\231\137\169\233\149\183\228\186\134\228\184\128\230\136\170", 1531), water = _L("\230\163\181\228\189\156\231\137\169\230\190\134\229\165\189\230\176\180\228\186\134", 1532), cure = _L("\230\163\181\228\189\156\231\137\169\231\151\133\232\159\178\229\174\179\229\146\140\233\155\156\232\141\137\233\131\189\230\178\146\228\186\134", 1533),
+        harvest = _L("\230\163\181\228\189\156\231\137\169\230\148\182\229\165\189\228\186\134\239\188\136\229\156\168\232\131\140\229\140\133\232\163\161\239\188\137", 1534), dead = _L("\230\163\181\230\158\175\230\173\187\231\154\132\230\184\133\230\142\137\228\186\134", 1535) }
+    if n > 0 then say(p, n .. " " .. text[what]) else warn(p, #list == 0 and (_L("\233\153\132\232\191\145 ", 1517) .. radius .. _L(" \230\160\188\230\178\146\230\156\137\231\168\174\230\157\177\232\165\191", 1536)) or _L("\230\178\146\230\156\137\233\156\128\232\166\129\232\153\149\231\144\134\231\154\132\228\189\156\231\137\169", 1537)) end
 end
 function M.generators(p, radius)
     local out = {}
@@ -788,8 +790,8 @@ function M.generatorDo(p, what, radius)
         end
         if isServer() then g:sync() end
     end
-    local text = { fuel = "\229\138\160\230\187\191\230\178\185\228\186\134", fix = "\228\191\174\229\165\189\228\186\134", on = "\229\149\159\229\139\149\228\186\134", off = "\233\151\156\230\142\137\228\186\134" }
-    if #list > 0 then say(p, #list .. " \232\135\186\231\153\188\233\155\187\230\169\159" .. text[what]) else warn(p, "\233\153\132\232\191\145 " .. radius .. " \230\160\188\230\178\146\230\156\137\231\153\188\233\155\187\230\169\159") end
+    local text = { fuel = _L("\229\138\160\230\187\191\230\178\185\228\186\134", 1538), fix = _L("\228\191\174\229\165\189\228\186\134", 1539), on = _L("\229\149\159\229\139\149\228\186\134", 1540), off = _L("\233\151\156\230\142\137\228\186\134", 1541) }
+    if #list > 0 then say(p, #list .. _L(" \232\135\186\231\153\188\233\155\187\230\169\159", 1542) .. text[what]) else warn(p, _L("\233\153\132\232\191\145 ", 1517) .. radius .. _L(" \230\160\188\230\178\146\230\156\137\231\153\188\233\155\187\230\169\159", 1543)) end
 end
 function M.fillWater(p, radius)
     local n = 0
@@ -805,17 +807,17 @@ function M.fillWater(p, radius)
             end
         end
     end)
-    if n > 0 then say(p, n .. " \229\128\139\230\176\180\230\161\182\227\128\129\230\176\180\230\167\189\232\163\157\230\187\191\228\186\134\230\176\180") else warn(p, "\233\153\132\232\191\145\230\178\146\230\156\137\232\131\189\232\163\157\230\176\180\231\154\132\230\161\182\230\136\150\230\176\180\230\167\189") end
+    if n > 0 then say(p, n .. _L(" \229\128\139\230\176\180\230\161\182\227\128\129\230\176\180\230\167\189\232\163\157\230\187\191\228\186\134\230\176\180", 1544)) else warn(p, _L("\233\153\132\232\191\145\230\178\146\230\156\137\232\131\189\232\163\157\230\176\180\231\154\132\230\161\182\230\136\150\230\176\180\230\167\189", 1545)) end
 end
 function M.fellTrees(p, radius)
     local list = {}
     eachSquare(p, radius, function(sq) if sq:getTree() then table.insert(list, sq) end end)
-    if #list == 0 then warn(p, "\233\153\132\232\191\145 " .. radius .. " \230\160\188\230\178\146\230\156\137\230\168\185"); return end
+    if #list == 0 then warn(p, _L("\233\153\132\232\191\145 ", 1517) .. radius .. _L(" \230\160\188\230\178\146\230\156\137\230\168\185", 1546)); return end
     batch(#list, function(i)
         local t = list[i]:getTree()
         if not t then return false end
         t:toppleTree(p)
-    end, function(n) say(p, "\231\160\141\229\128\146\228\186\134 " .. n .. " \230\163\181\230\168\185\239\188\140\230\156\168\233\160\173\230\142\137\229\156\168\229\156\176\228\184\138") end, 4)
+    end, function(n) say(p, _L("\231\160\141\229\128\146\228\186\134 ", 1547) .. n .. _L(" \230\163\181\230\168\185\239\188\140\230\156\168\233\160\173\230\142\137\229\156\168\229\156\176\228\184\138", 1548)) end, 4)
 end
 function M.clearGrass(p, radius)
     local n = 0
@@ -830,7 +832,7 @@ function M.clearGrass(p, radius)
             end
         end
     end)
-    if n > 0 then say(p, "\230\184\133\230\142\137\228\186\134 " .. n .. " \232\153\149\233\155\156\232\141\137\231\129\140\230\156\168") else warn(p, "\233\153\132\232\191\145\230\178\146\230\156\137\233\155\156\232\141\137") end
+    if n > 0 then say(p, _L("\230\184\133\230\142\137\228\186\134 ", 621) .. n .. _L(" \232\153\149\233\155\156\232\141\137\231\129\140\230\156\168", 1549)) else warn(p, _L("\233\153\132\232\191\145\230\178\146\230\156\137\233\155\156\232\141\137", 1550)) end
 end
 function M.animals(p, radius)
     local out, list = {}, getCell():getAnimals()
@@ -865,14 +867,14 @@ function M.animalDo(p, what, radius)
             if a:canHaveEggs() and a:isFemale() then a:debugForceEgg(); n = n + 1 end
         end
     end
-    local text = { feed = "\229\143\170\229\139\149\231\137\169\229\144\131\233\163\189\229\150\157\232\182\179\228\186\134", love = "\229\143\170\229\139\149\231\137\169\229\129\165\229\129\165\229\186\183\229\186\183\239\188\140\232\128\140\228\184\148\229\190\136\232\166\170\232\191\145\228\189\160", milk = "\229\143\170\229\139\149\231\137\169\229\143\175\228\187\165\230\147\160\229\165\182\227\128\129\229\137\170\230\175\155\228\186\134", egg = "\229\143\170\229\139\149\231\137\169\233\166\172\228\184\138\228\184\139\232\155\139" }
-    if n > 0 then say(p, n .. " " .. text[what]) else warn(p, #list == 0 and ("\233\153\132\232\191\145 " .. radius .. " \230\160\188\230\178\146\230\156\137\229\139\149\231\137\169") or "\233\153\132\232\191\145\231\154\132\229\139\149\231\137\169\233\131\189\231\148\168\228\184\141\228\184\138\233\128\153\229\128\139") end
+    local text = { feed = _L("\229\143\170\229\139\149\231\137\169\229\144\131\233\163\189\229\150\157\232\182\179\228\186\134", 1551), love = _L("\229\143\170\229\139\149\231\137\169\229\129\165\229\129\165\229\186\183\229\186\183\239\188\140\232\128\140\228\184\148\229\190\136\232\166\170\232\191\145\228\189\160", 1552), milk = _L("\229\143\170\229\139\149\231\137\169\229\143\175\228\187\165\230\147\160\229\165\182\227\128\129\229\137\170\230\175\155\228\186\134", 1553), egg = _L("\229\143\170\229\139\149\231\137\169\233\166\172\228\184\138\228\184\139\232\155\139", 1554) }
+    if n > 0 then say(p, n .. " " .. text[what]) else warn(p, #list == 0 and (_L("\233\153\132\232\191\145 ", 1517) .. radius .. _L(" \230\160\188\230\178\146\230\156\137\229\139\149\231\137\169", 1555)) or _L("\233\153\132\232\191\145\231\154\132\229\139\149\231\137\169\233\131\189\231\148\168\228\184\141\228\184\138\233\128\153\229\128\139", 1556)) end
 end
 -- \230\138\138\233\153\132\232\191\145\231\174\177\229\173\144\227\128\129\229\177\141\233\171\148\232\163\161\231\154\132\230\157\177\232\165\191\230\148\182\233\129\142\228\190\134
 function ET.lootNearby(p, radius)
     local moves, inv, sq = {}, p:getInventory(), p:getCurrentSquare()
     eachContainer(p, radius, function(cont) ensureLoot(p, cont); local l = cont:getItems(); for i = l:size() - 1, 0, -1 do moves[#moves + 1] = { cont, l:get(i) } end end)
-    if #moves == 0 then say(p, "\233\153\132\232\191\145\229\174\185\229\153\168\233\131\189\230\152\175\231\169\186\231\154\132"); return end
+    if #moves == 0 then say(p, _L("\233\153\132\232\191\145\229\174\185\229\153\168\233\131\189\230\152\175\231\169\186\231\154\132", 648)); return end
     local down = ground
     batch(#moves, function(i)
         local cont, it = moves[i][1], moves[i][2]
@@ -881,7 +883,7 @@ function ET.lootNearby(p, radius)
         if down and sq then sq:AddWorldInventoryItem(it, ZombRand(15, 86) / 100, ZombRand(15, 86) / 100, 0) else ET.freshId(inv, it); inv:AddItem(it); sendAddItemToContainer(inv, it) end
         local par = cont:getParent()
         if par and par:getOverlaySprite() and not instanceof(par, "IsoGameCharacter") then ItemPicker.updateOverlaySprite(par) end
-    end, function(n) say(p, "\229\190\158\233\153\132\232\191\145\229\174\185\229\153\168\230\148\182\228\190\134 " .. n .. " \228\187\182\231\137\169\229\147\129" .. (down and "\239\188\136\229\156\176\228\184\138\239\188\137" or "\239\188\136\232\131\140\229\140\133\239\188\137")) end)
+    end, function(n) say(p, _L("\229\190\158\233\153\132\232\191\145\229\174\185\229\153\168\230\148\182\228\190\134 ", 649) .. n .. _L(" \228\187\182\231\137\169\229\147\129", 216) .. (down and _L("\239\188\136\229\156\176\228\184\138\239\188\137", 65) or _L("\239\188\136\232\131\140\229\140\133\239\188\137", 66))) end)
 end
 -- \230\140\137\231\183\168\232\153\159\230\137\190\228\184\128\228\187\182\230\157\177\232\165\191\239\188\154\231\174\177\229\173\144\227\128\129\229\177\141\233\171\148\227\128\129\229\156\176\228\184\138\227\128\129\232\187\138\232\163\161\239\188\140\229\140\133\228\184\173\229\140\133\228\185\159\230\137\190
 local function seek(id, sq)
@@ -917,7 +919,7 @@ function H.take(p, a)
             n = n + 1
         end
     end
-    if n > 0 then say(p, "\230\139\191\229\136\176 " .. n .. " \228\187\182") else warn(p, "\230\178\146\230\139\191\229\136\176\239\188\140\229\143\175\232\131\189\229\183\178\231\182\147\232\162\171\229\136\165\228\186\186\230\139\191\232\181\176\228\186\134") end
+    if n > 0 then say(p, _L("\230\139\191\229\136\176 ", 1512) .. n .. _L(" \228\187\182", 225)) else warn(p, _L("\230\178\146\230\139\191\229\136\176\239\188\140\229\143\175\232\131\189\229\183\178\231\182\147\232\162\171\229\136\165\228\186\186\230\139\191\232\181\176\228\186\134", 2633)) end
 end
 local RUN = { spawnNPC = ET, zombieWave = ET, spawnAnimal = ET, spawnAnimalFamily = ET, clearAnimals = ET, clearCorpses = ET, unlockNearby = ET, rerollLoot = ET, survivorHorde = ET, lootNearby = ET, pickupGround = ET, extinguish = ET, packUpObject = ET,
     farmDo = M, generatorDo = M, fillWater = M, fellTrees = M, clearGrass = M, animalDo = M }
@@ -930,7 +932,7 @@ function H.run(p, a)
         -- \229\139\149\231\137\169\239\188\154\230\140\137\231\183\168\232\153\159\229\156\168\230\156\141\229\139\153\229\153\168\233\128\153\233\130\138\230\137\190\229\135\186\229\144\140\228\184\128\231\168\174\239\188\155\229\144\141\229\173\151\231\148\168\230\156\141\228\184\187\233\155\187\232\133\166\228\184\138\231\154\132\228\184\173\230\150\135
         local want, got = v[1], nil
         for _, x in ipairs(ET.getAnimals()) do if x.typeId == want.typeId and x.breedId == want.breedId then got = x end end
-        if not got then warn(p, "\230\156\141\229\139\153\229\153\168\228\184\138\230\178\146\230\156\137\233\128\153\231\168\174\229\139\149\231\137\169"); return end
+        if not got then warn(p, _L("\230\156\141\229\139\153\229\153\168\228\184\138\230\178\146\230\156\137\233\128\153\231\168\174\229\139\149\231\137\169", 2634)); return end
         local x = {}
         for k, q in pairs(got) do x[k] = q end
         x.type, x.group, x.breedName = want.type or x.type, want.group or x.group, want.breedName or x.breedName
@@ -947,7 +949,7 @@ end
 local function onTick()
     if #jobs == 0 then return end
     local t = getTimestampMs()
-    while #jobs > 0 and getTimestampMs() - t < 8 do local fn = table.remove(jobs, 1); local ok, e = pcall(fn); if not ok then print("[EndTrainer] \230\156\141\229\139\153\229\153\168 \230\142\146\233\154\138: " .. tostring(e)) end end
+    while #jobs > 0 and getTimestampMs() - t < 8 do local fn = table.remove(jobs, 1); local ok, e = pcall(fn); if not ok then print(_L("[EndTrainer] \230\156\141\229\139\153\229\153\168 \230\142\146\233\154\138: ", 2635) .. tostring(e)) end end
 end
 Events.OnTick.Add(onTick)
 
@@ -959,12 +961,12 @@ local function fix(v) v:repair(); for i = 0, v:getPartCount() - 1 do local q = v
 local function key(v, p, where)
     local k = v:createVehicleKey()
     if not k then return end
-    local place, c = "\228\189\160\232\131\140\229\140\133\232\163\161", nil
+    local place, c = _L("\228\189\160\232\131\140\229\140\133\232\163\161", 2636), nil
     if where ~= "bag" then
         local glove, seat = ET._partContainer(v, "GloveBox"), ET._seatContainer(v)
         if where == "random" then where = ZombRand(2) == 0 and "glove" or "seat" end
         if where == "seat" then c = seat or glove else c = glove or seat end
-        if c then place = c == glove and "\230\137\139\229\165\151\231\174\177\232\163\161" or "\229\186\167\228\189\141\228\184\138" end
+        if c then place = c == glove and _L("\230\137\139\229\165\151\231\174\177\232\163\161", 2637) or _L("\229\186\167\228\189\141\228\184\138", 604) end
     end
     c = c or p:getInventory()
     c:AddItem(k); sendAddItemToContainer(c, k)
@@ -977,12 +979,12 @@ function H.veh(p, a)
         for i = -1, 1 do for j = -3, 3 do local s = sqAt(a.x + dx + i, a.y + dy + j, 0); if not s or not s:isFree(false) or s:isVehicleIntersecting() or not s:isOutside() then ok = false; break end end if not ok then break end end
         if ok then sq = sqAt(a.x + dx, a.y + dy, 0) end
     end end end if sq then break end end
-    if not sq then warn(p, "\233\128\153\233\153\132\232\191\145\229\129\156\228\184\141\228\184\139\233\128\153\232\188\155\232\187\138\239\188\140\229\136\176\231\169\186\230\155\160\228\184\128\233\187\158\231\154\132\229\156\176\230\150\185\229\134\141\232\169\166"); return end
+    if not sq then warn(p, _L("\233\128\153\233\153\132\232\191\145\229\129\156\228\184\141\228\184\139\233\128\153\232\188\155\232\187\138\239\188\140\229\136\176\231\169\186\230\155\160\228\184\128\233\187\158\231\154\132\229\156\176\230\150\185\229\134\141\232\169\166", 2638)); return end
     local v = addVehicleDebug(a.n, IsoDirections.S, nil, sq)
-    if not v then warn(p, "\231\148\159\230\136\144\229\164\177\230\149\151"); return end
+    if not v then warn(p, _L("\231\148\159\230\136\144\229\164\177\230\149\151", 2639)); return end
     local place = key(v, p, a.key)
     if a.max then fix(v); fuel(v) end
-    say(p, "\232\187\138\230\148\190\229\156\168\228\189\160\230\151\129\233\130\138\228\186\134" .. (place and "\239\188\140\233\145\176\229\140\153\229\156\168" .. place or ""))
+    say(p, _L("\232\187\138\230\148\190\229\156\168\228\189\160\230\151\129\233\130\138\228\186\134", 2640) .. (place and _L("\239\188\140\233\145\176\229\140\153\229\156\168", 2641) .. place or ""))
 end
 function H.vfix(p, a)
     if a.k == "wrecks" then
@@ -993,7 +995,7 @@ function H.vfix(p, a)
             if v:DistTo(p) <= (a.r or 20) and (raw:find("Burnt") or raw:find("Smashed")) then list[#list + 1] = v end
         end
         for _, v in ipairs(list) do v:permanentlyRemove() end
-        say(p, #list > 0 and ("\230\184\133\230\142\137\228\186\134 " .. #list .. " \232\188\155\230\174\152\233\170\184") or "\233\153\132\232\191\145\230\178\146\230\156\137\230\174\152\233\170\184")
+        say(p, #list > 0 and (_L("\230\184\133\230\142\137\228\186\134 ", 621) .. #list .. _L(" \232\188\155\230\174\152\233\170\184", 622)) or _L("\233\153\132\232\191\145\230\178\146\230\156\137\230\174\152\233\170\184", 623))
         return
     end
     local v = carById(a.id)
@@ -1015,13 +1017,13 @@ end
 
 local function onCommand(m, cmd, p, a)
     if m ~= MOD or not p then return end
-    if not boss(p) then print("[EndTrainer] " .. tostring(p:getUsername()) .. " \228\184\141\230\152\175\230\156\141\228\184\187\239\188\140\228\184\141\232\131\189\231\148\168\228\191\174\230\148\185\229\153\168"); return end
+    if not boss(p) then print("[EndTrainer] " .. tostring(p:getUsername()) .. _L(" \228\184\141\230\152\175\230\156\141\228\184\187\239\188\140\228\184\141\232\131\189\231\148\168\228\191\174\230\148\185\229\153\168", 2642)); return end
     local fn = H[cmd]
     if not fn then return end
     local ok, e = pcall(fn, p, a or {})
-    if not ok then print("[EndTrainer] \230\156\141\229\139\153\229\153\168 " .. tostring(cmd) .. " \229\135\186\233\140\175: " .. tostring(e)) end
+    if not ok then print(_L("[EndTrainer] \230\156\141\229\139\153\229\153\168 ", 2643) .. tostring(cmd) .. _L(" \229\135\186\233\140\175: ", 12) .. tostring(e)) end
 end
 Events.OnClientCommand.Add(onCommand)
 -- \233\135\141\230\150\176\232\188\137\229\133\165\232\133\179\230\156\172\230\153\130\231\148\168
 function ETSRV_OFF() Events.OnClientCommand.Remove(onCommand); Events.OnTick.Remove(onTick); Events.AddXP.Remove(onXP) end
-print("[EndTrainer] \230\156\141\229\139\153\229\153\168\233\131\168\229\136\134\229\183\178\232\188\137\229\133\165")
+print(_L("[EndTrainer] \230\156\141\229\139\153\229\153\168\233\131\168\229\136\134\229\183\178\232\188\137\229\133\165", 2644))
