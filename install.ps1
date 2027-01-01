@@ -42,19 +42,19 @@ if ($Uninstall) { Move-Old; Set-Ticks $false; Say 'removed.'; return }
 
 # the files: next to this script (after git clone or unpacking the zip), otherwise downloaded from GitHub
 $tmp = $null
-$src = if ($PSScriptRoot) { Join-Path $PSScriptRoot 'mods' } else { $null }
-if (-not $src -or -not (Test-Path -LiteralPath (Join-Path $src 'EndEsper'))) {
-    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-    $tmp = Join-Path ([IO.Path]::GetTempPath()) ('pz-mods-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
-    New-Item -ItemType Directory -Path $tmp | Out-Null
-    $zip = Join-Path $tmp 'mods.zip'
-    Say "downloading https://github.com/$Repo (about 50 MB) ..."
-    (New-Object Net.WebClient).DownloadFile("https://codeload.github.com/$Repo/zip/refs/heads/main", $zip)
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $tmp)
-    $src = Join-Path (Get-ChildItem -LiteralPath $tmp -Directory | Select-Object -First 1).FullName 'mods'
-}
 try {
+    $src = if ($PSScriptRoot) { Join-Path $PSScriptRoot 'mods' } else { $null }
+    if (-not $src -or -not (Test-Path -LiteralPath (Join-Path $src 'EndEsper'))) {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        $tmp = Join-Path ([IO.Path]::GetTempPath()) ('pz-mods-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+        New-Item -ItemType Directory -Path $tmp | Out-Null
+        $zip = Join-Path $tmp 'mods.zip'
+        Say "downloading https://github.com/$Repo (about 50 MB) ..."
+        (New-Object Net.WebClient).DownloadFile("https://codeload.github.com/$Repo/zip/refs/heads/main", $zip)
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip, $tmp)
+        $src = Join-Path (Get-ChildItem -LiteralPath $tmp -Directory | Select-Object -First 1).FullName 'mods'
+    }
     # every file must be exactly the published one: servers compare the files of all players
     $list = Join-Path (Split-Path $src) 'files.sha256'
     $sha = [Security.Cryptography.SHA256]::Create()
