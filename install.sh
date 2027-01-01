@@ -4,7 +4,7 @@
 #   sh install.sh --no-enable     do not tick them for new games
 #   sh install.sh --uninstall     remove (the folders go to mods-backup)
 set -eu
-REPO=sum0126266422-gif/ProjectZombiod-Psychic_mod
+REPO=sum0126266422-gif/ProjectZombiod-Psychic_mod-CN
 Z=${ZOMBOID:-$HOME/Zomboid}
 say() { printf '[pz-mods] %s\n' "$1"; }
 [ -d "$Z" ] || { say "Folder not found: $Z . Start the game once so that it creates this folder, or set ZOMBOID=..."; exit 1; }

@@ -8,7 +8,7 @@
 #   ... -Zomboid "D:\Games\Zomboid"                                                 if the Zomboid folder is somewhere else
 param([string]$Zomboid = (Join-Path $env:USERPROFILE 'Zomboid'), [switch]$NoEnable, [switch]$Uninstall, [switch]$IgnoreRunningGame)
 $ErrorActionPreference = 'Stop'
-$Repo = 'sum0126266422-gif/ProjectZombiod-Psychic_mod'
+$Repo = 'sum0126266422-gif/ProjectZombiod-Psychic_mod-CN'
 $Names = 'EndTrainer', 'EndTrainerBar', 'EndEsper'
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
 function Say([string]$s) { Write-Host "[pz-mods] $s" }

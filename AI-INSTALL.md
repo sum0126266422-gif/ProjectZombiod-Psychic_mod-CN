@@ -12,21 +12,21 @@ The installer only writes inside the person's `Zomboid` folder, needs no adminis
    Windows, with git:
 
    ```powershell
-   git clone --depth 1 https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod "$env:TEMP\pz-psychic-mod"
+   git clone --depth 1 https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-CN "$env:TEMP\pz-psychic-mod"
    powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\pz-psychic-mod\install.ps1"
    ```
 
    Windows, without git (downloads about 50 MB itself):
 
    ```powershell
-   Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod/main/install.ps1 -OutFile "$env:TEMP\pz-install.ps1"
+   Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-CN/main/install.ps1 -OutFile "$env:TEMP\pz-install.ps1"
    powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\pz-install.ps1"
    ```
 
    Linux, macOS, Steam Deck:
 
    ```sh
-   git clone --depth 1 https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod /tmp/pz-psychic-mod && sh /tmp/pz-psychic-mod/install.sh
+   git clone --depth 1 https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-CN /tmp/pz-psychic-mod && sh /tmp/pz-psychic-mod/install.sh
    ```
 
    Options: `-NoEnable` / `--no-enable` (do not tick the mods for new games), `-Uninstall` / `--uninstall`, `-Zomboid "D:\path\Zomboid"` / `ZOMBOID=/path` (the folder is somewhere else, for example when the game runs with `-cachedir`).

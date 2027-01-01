@@ -11,7 +11,7 @@ Project Zomboid（僵尸毁灭工程）Build 42 的三个模组，绑在一起�
 把下面这句话发给能在你电脑上执行命令的 AI（Claude Code、Codex、Cursor 这类）：
 
 ```
-帮我安装这个 Project Zomboid 模组：https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod ，照仓库里的 AI-INSTALL.md 做。
+帮我安装这个 Project Zomboid 模组：https://github.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-CN ，照仓库里的 AI-INSTALL.md 做。
 ```
 
 网页版的聊天 AI 不能碰你的电脑，只能教你下面的步骤。
@@ -21,13 +21,13 @@ Project Zomboid（僵尸毁灭工程）Build 42 的三个模组，绑在一起�
 先关掉游戏。打开 PowerShell（按 Win 键，输入 powershell，回车），贴上这一行，回车：
 
 ```powershell
-irm https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-CN/main/install.ps1 | iex
 ```
 
 Linux、Steam Deck、macOS：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-CN/main/install.sh | sh
 ```
 
 安装脚本会核对每个文件，把旧版移到 `Zomboid/mods-backup`，再放进新版。以后更新也是同一句话、同一行命令。
@@ -68,7 +68,7 @@ curl -fsSL https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Ps
 ## 卸载
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod/main/install.ps1))) -Uninstall
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/sum0126266422-gif/ProjectZombiod-Psychic_mod-CN/main/install.ps1))) -Uninstall
 ```
 
 ---
