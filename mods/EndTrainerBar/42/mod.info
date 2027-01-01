@@ -4,5 +4,5 @@ poster=poster.png
 icon=icon.png
 author=End
 category=interface
-description=螢幕下方正中間的十格快捷欄，按 1 到 0 使用，四頁可以換。武器、食物、包紮、超能力技能都能放。三個模組綁在一起，勾一個就全部勾上。所有玩家都能用快捷欄。
-modversion=1.4
+description=螢幕下方正中間的十格快捷欄，按 1 到 0 使用，四頁可以換。武器、食物、包紮、超能力技能都能放。和超能力者綁在一起，勾一個就兩個都勾上。聯機時每個玩家都要裝這兩個，大家都能用快捷欄。
+modversion=1.5
